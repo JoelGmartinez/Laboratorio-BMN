@@ -1,7 +1,7 @@
 ---
 import Img from '../components/Img.astro';
 import Layout from "../layouts/Layout.astro";
-import nosotrosBg from '../assets/webp/laboratorio clinico betty mercado niebles.webp';
+import Banner2 from "../components/banner2.astro";
 import Resultados from "../components/resultados.astro";
 import DecorIcons from "../components/decorIcons.astro";
 import { breadcrumbSchema, webPageSchema } from "../data/seo";
@@ -26,11 +26,18 @@ const nosotrosDescription =
       path: "/nosotros/",
     }),
   ]}>
-  <main
-    style={`--nosotros-bg: url('${nosotrosBg.src}');`}>
-    <section class="nosotros-banner">
-      <h1 class="nosotros-banner__title">Laboratorio Clínico Betty Mercado Niebles en Santa Marta</h1>
-    </section>
+  <main>
+    <Banner2
+      title="Laboratorio Clínico Betty Mercado Niebles"
+      subtitle="Más de 35 años cuidando la salud de las familias samarias"
+      images={[
+        {
+          src: '/assets/webp/AnalisisDeSangre.webp',
+          alt: '',
+          title: 'Sede del Laboratorio Clínico Betty Mercado Niebles en Santa Marta',
+        },
+      ]}
+    />
     <Resultados />
     
     <section class="mision-vision">
@@ -337,29 +344,6 @@ const nosotrosDescription =
 </Layout>
 
 <style>
-  /*Banner*/
-  .nosotros-banner {
-    position: relative;
-    height: 80vh;
-    width: 100%;
-    background: var(--nosotros-bg);
-    background-position: 0% 25%;
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;
-  }
-
-  .nosotros-banner__title {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
   /*Seccion 1*/
   .mision-vision {
     position: relative;
@@ -1020,10 +1004,6 @@ const nosotrosDescription =
     }
   }
   @media (max-width: 1000px) {
-    .nosotros-banner {
-      background-position: 95% 50%;
-      height: 70vh;
-    }
     .historia {
       padding: 64px 24px;
     }
@@ -1051,18 +1031,7 @@ const nosotrosDescription =
       gap: 20px;
     }
   }
-  @media (max-width: 900px) {
-    .nosotros-banner {
-      height: 60vh;
-    }
-  }
   @media (max-width: 800px) {
-    .nosotros-banner {
-      height: 50vh;
-      background-image: var(--nosotros-bg);
-      background-position: 13% 10%;
-      background-attachment: local;
-    }
     .mision-vision__info {
       width: 100%;
       align-items: center;
