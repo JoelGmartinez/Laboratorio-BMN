@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: string;
+  alt?: string;
+  [key: string]: any;
+}
+
+const { src, alt = '', ...rest } = Astro.props as Props;
+
+const modules = {
+  ...import.meta.glob<{ default: ImageMetadata | string }>(
+    '/src/assets/webp/**/*.{png,jpg,jpeg,webp,svg}',
+    { eager: true }
+  ),
+  ...import.meta.glob<{ default: ImageMetadata | string }>(
+    '/src/assets/sheq/**/*.{png,jpg,jpeg,webp,svg}',
+    { eager: true }
+  ),
+};
+
+const key = String(src)
+  .replace(/^https?:\/\/[^/]+/, '')
+  .replace(/^\/?src\/assets\//, '')
+  .replace(/^\/?assets\//, '')
+  .replace(/^\//, '');
+
+const lookup = `/src/assets/${key}`;
+const mod = modules[lookup];
+
+if (!mod) {
+  throw new Error(
+    `[Img] No se encontró el asset "${src}". Buscado como "${lookup}".`
+  );
+}
+
+const image = mod.default;
+const isSvg =
+  typeof image === 'string' ||
+  lookup.toLowerCase().endsWith('.svg') ||
+  (typeof image === 'object' && image.format === 'svg');
+
+const resolvedSrc = typeof image === 'string' ? image : image.src;
+---
+
+{isSvg ? (
+  <img src={resolvedSrc} alt={alt} {...rest} />
+) : (
+  <Image src={image as ImageMetadata} alt={alt} {...rest} />
+)}

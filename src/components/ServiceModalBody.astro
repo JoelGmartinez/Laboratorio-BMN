@@ -1,0 +1,456 @@
+---
+import Img from "./Img.astro";
+import DecorIcons from "../components/decorIcons.astro";
+import { buildWhatsappUrl, type ServiceModalData } from "../scripts/servicios";
+
+interface Props {
+  service: ServiceModalData;
+}
+
+const { service } = Astro.props;
+const modalImg = service.modalImage ?? service.cardImage;
+const titleId = `${service.id}-title`;
+const whatsappHref = buildWhatsappUrl(service.whatsappMessage);
+---
+
+<div class="modal-dialog">
+  <header class="modal-header">
+    <div class="modal-header__text">
+      <h2 id={titleId}>{service.title}</h2>
+      <p class="modal-subtitle">{service.subtitle}</p>
+    </div>
+    <button
+      type="button"
+      class="close-button"
+      data-modal-close
+      aria-label={`Cerrar ${service.accessibleName}`}
+    >
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+  </header>
+
+  <div class="modal-body">
+    <div class="modal-details">
+      {service.plans.map((plan) => (
+        <section class="modal-plan">
+          <h3 class="modal-list-title">{plan.title}</h3>
+          <ul class="modal-list">
+            {plan.items.map((entry) =>
+              typeof entry === "string" ? (
+                <li>
+                  <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
+                  <span>{entry}</span>
+                </li>
+              ) : (
+                <li class="modal-group">
+                  <div class="modal-group__title">
+                    <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
+                    <span>{entry.label}</span>
+                  </div>
+                  <ul class="sublista">
+                    {entry.items.map((subItem) => (
+                      <li>
+                        <Img src="/assets/webp/simboloFondoAzul.webp" alt="" loading="lazy" />
+                        <span>{subItem}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              )
+            )}
+          </ul>
+          {plan.price && (
+            <div class="modal-price">
+              <span class="modal-price__label">Precio:</span>
+              <strong class="modal-price__amount">{plan.price.amount}</strong>
+              <span class="modal-price__count">{plan.price.examCountLabel}</span>
+            </div>
+          )}
+        </section>
+      ))}
+
+      {service.priceFallbackNote && (
+        <p class="modal-note">{service.priceFallbackNote}</p>
+      )}
+    </div>
+
+    <div class="modal-img">
+      <Img
+        title={modalImg.title}
+        src={modalImg.src}
+        alt={modalImg.alt}
+        loading="lazy"
+      />
+    </div>
+  </div>
+
+  <footer class="modal-footer">
+    <a
+      href={whatsappHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="modal-cta"
+    >
+      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+      Agendar por WhatsApp
+    </a>
+    <button type="button" class="modal-close-secondary" data-modal-close>
+      Cerrar
+    </button>
+  </footer>
+</div>
+
+<style>
+  .modal-dialog {
+    width: 100%;
+    max-height: min(88dvh, 720px);
+    display: flex;
+    flex-direction: column;
+    background-color: var(--secondary-color, #ffffff);
+    color: var(--text-color, #475569);
+    border-radius: 16px;
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .modal-header {
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px 16px;
+    background-color: var(--primary-color-transp, #f3f9fd);
+    border-bottom: 1px solid rgba(0, 169, 227, 0.16);
+  }
+
+  .modal-header__text h2 {
+    color: var(--primary-color);
+    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .modal-subtitle {
+    margin-top: 6px;
+    font-size: 0.95rem;
+    color: var(--text-color, #475569);
+    font-weight: 400;
+  }
+
+  .close-button {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 169, 227, 0.25);
+    background-color: #ffffff;
+    color: #1e293b;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .close-button:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #ffffff;
+  }
+
+  .close-button:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+  }
+
+  .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .modal-body::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  .modal-body::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 8px;
+  }
+
+  .modal-body::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 8px;
+    border: 2px solid #f1f5f9;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    .modal-body {
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary-color) #f1f5f9;
+    }
+  }
+
+  .modal-details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .modal-plan {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-plan + .modal-plan {
+    padding-top: 16px;
+    border-top: 1px dashed rgba(0, 169, 227, 0.28);
+  }
+
+  .modal-list-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin: 0;
+  }
+
+  .modal-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .modal-list > li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.96rem;
+    line-height: 1.45;
+    color: #1e293b;
+  }
+
+  .modal-list > li.modal-group {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .modal-group__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+
+  .modal-list i {
+    color: var(--primary-color);
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .sublista {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 6px 12px;
+    padding-left: 24px;
+    margin: 0;
+    width: 100%;
+  }
+
+  .sublista li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.92rem;
+    color: #334155;
+  }
+
+  .sublista :global(img) {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .modal-price {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background-color: var(--primary-color-transp, #f3f9fd);
+    border: 1px solid rgba(0, 169, 227, 0.25);
+    color: #0f172a;
+    font-size: 0.95rem;
+  }
+
+  .modal-price__label {
+    color: #0077a3;
+    font-weight: 600;
+  }
+
+  .modal-price__amount {
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .modal-price__count {
+    color: #475569;
+    font-size: 0.9rem;
+  }
+
+  .modal-note {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background-color: var(--primary-color-transp, #f3f9fd);
+    color: #0f172a;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .modal-img {
+    position: sticky;
+    top: 0;
+  }
+
+  .modal-img :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+  }
+
+  .modal-footer {
+    flex-shrink: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 24px;
+    background-color: #ffffff;
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
+  }
+
+  .modal-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background-color: #06893e;
+    color: #ffffff;
+    font-family: var(--primary-font);
+    font-size: 0.98rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      transform 0.15s ease;
+  }
+
+  .modal-cta i {
+    font-size: 1.25rem;
+  }
+
+  .modal-cta:hover {
+    background-color: var(--primary-color);
+  }
+
+  .modal-cta:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+  }
+
+  .modal-close-secondary {
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: var(--primary-font);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .modal-close-secondary:hover {
+    background-color: #f1f5f9;
+    border-color: #94a3b8;
+  }
+
+  .modal-close-secondary:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 768px) {
+    .modal-body {
+      grid-template-columns: 1fr;
+      padding: 18px 20px;
+      gap: 20px;
+    }
+
+    .modal-img {
+      position: static;
+      max-width: 280px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .modal-header {
+      padding: 16px 20px 14px;
+    }
+
+    .modal-footer {
+      padding: 12px 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .modal-footer {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .modal-cta,
+    .modal-close-secondary {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .close-button,
+    .modal-cta,
+    .modal-close-secondary {
+      transition: none;
+    }
+  }
+</style>

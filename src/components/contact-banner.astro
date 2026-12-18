@@ -1,0 +1,144 @@
+---
+import DecorIcons from "./decorIcons.astro";
+
+interface Props {
+  title: string;
+  id?: string;
+  href: string;
+  icon: string;
+  label: string;
+  linkTitle?: string;
+  variant?: "primary" | "secondary";
+}
+
+const {
+  title,
+  id,
+  href,
+  icon,
+  label,
+  linkTitle,
+  variant = "primary",
+} = Astro.props;
+---
+
+<section class="bg-contact-sheq">
+  <DecorIcons
+    color="var(--secondary-color)"
+    items={[
+      { size: 150, top: "-45px", right: "6%", opacity: 0.16, rotate: 20 },
+      { size: 90, bottom: "-25px", left: "7%", opacity: 0.18, rotate: -15 },
+    ]}
+  />
+  <div class="contact-sheq">
+    <div id={id}>
+      <h2>{title}</h2>
+    </div>
+    <a
+      class:list={["contact-sheq__cta", { "a-contact-2": variant === "secondary" }]}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={linkTitle}
+    >
+      <i class={icon} aria-hidden="true"></i>
+      <span>{label}</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .bg-contact-sheq {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #86739d 0%, var(--primary-sheq-color, #9987ae) 100%);
+    color: var(--secondary-color, #fefeff);
+    min-height: 170px;
+    padding: 36px 24px;
+  }
+
+  .contact-sheq {
+    position: relative;
+    z-index: 1;
+    width: min(1040px, 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .contact-sheq h2 {
+    margin: 0;
+    font-family: var(--primary-font, "Rubik", sans-serif);
+    font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--secondary-color, #fefeff);
+    text-wrap: balance;
+  }
+
+  .contact-sheq__cta {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 11px 26px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-color: var(--tercer-sheq-color, #efca3c);
+    color:#ffffff;;
+    font-family: var(--primary-font, "Rubik", sans-serif);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(34, 22, 48, 0.22);
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      transform 0.2s ease,
+      border-color 0.25s ease;
+  }
+
+  .contact-sheq__cta i {
+    font-size: 1.25rem;
+  }
+
+  .contact-sheq__cta:hover {
+    background-color: #90bc76;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.75);
+    transform: translateY(-2px);
+  }
+
+  .contact-sheq__cta.a-contact-2:hover {
+    background-color: var(--secondary-sheq-color, #90bc76);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.85);
+  }
+
+  .contact-sheq__cta:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 780px) {
+    .contact-sheq {
+      flex-direction: column;
+      text-align: center;
+      gap: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-sheq__cta {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>

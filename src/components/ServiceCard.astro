@@ -1,0 +1,32 @@
+---
+import Img from "./Img.astro";
+import HoverOverlay from "./HoverOverlay.astro";
+import type { ServiceModalData } from "../scripts/servicios";
+
+interface Props {
+  service: ServiceModalData;
+}
+
+const { service } = Astro.props;
+---
+
+<div class="imgh">
+  <Img
+    title={service.cardImage.title}
+    src={service.cardImage.src}
+    alt={service.cardImage.alt}
+    loading="lazy"
+  />
+  <button
+    type="button"
+    class="modal-link"
+    data-modal={service.id}
+    aria-label={`Conoce más sobre ${service.accessibleName}`}
+  >
+    <HoverOverlay label="Conoce más" />
+    <span class="touch-hint" aria-hidden="true">
+      <i class="fa-regular fa-eye" aria-hidden="true"></i>
+      Ver exámenes
+    </span>
+  </button>
+</div>

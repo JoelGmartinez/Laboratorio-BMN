@@ -1,0 +1,270 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Resultados from "../components/resultados.astro";
+import Banner2 from "../components/banner2.astro";
+import SeccionSimple from "../components/seccionSimple.astro";
+import {
+  BUSINESS,
+  breadcrumbSchema,
+  webPageSchema,
+} from "../data/seo";
+
+const sedeTitle = "Sede y Ubicación en Santa Marta | Laboratorio Clínico BMN";
+const sedeDescription =
+  "Estamos en Calle 21 # 3-73, Centro Histórico de Santa Marta. Consulta horarios, cómo llegar y agenda tus exámenes de laboratorio por WhatsApp.";
+const telefonoHref = `tel:${BUSINESS.telephone}`;
+const whatsappUrl = `https://wa.me/${BUSINESS.whatsapp.replace("+", "")}`;
+---
+
+<Layout
+  title={sedeTitle}
+  description={sedeDescription}
+  jsonLd={[
+    breadcrumbSchema([
+      { name: "Inicio", path: "/" },
+      { name: "Sede", path: "/sede/" },
+    ]),
+    webPageSchema({
+      type: "ContactPage",
+      name: sedeTitle,
+      description: sedeDescription,
+      path: "/sede/",
+    }),
+  ]}
+>
+  <main>
+    <Banner2
+      title="Sede en Santa Marta"
+      subtitle="Centro Histórico · Calle 21 # 3-73"
+    />
+
+    <Resultados />
+    <section class="mapa-contenedor" aria-label="Ubicación en el mapa">
+      <iframe
+        src="https://www.google.com/maps?q=11.241284,-74.212353&hl=es&z=16&output=embed"
+        title="Ubicación del Laboratorio Clínico Betty Mercado Niebles en Santa Marta"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </section>
+
+    <section class="sede-info" aria-labelledby="sede-info-title">
+      <div class="sede-info__container">
+        <header class="sede-info__header">
+          <span class="sede-info__eyebrow">Visítanos</span>
+          <h2 id="sede-info-title">Información de la sede</h2>
+        </header>
+
+        <div class="sede-info__grid">
+          <article class="sede-card">
+            <span class="sede-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-location-dot"></i>
+            </span>
+            <h3>Dirección</h3>
+            <address>
+              Calle 21 # 3-73, Centro Histórico<br />
+              Santa Marta, Magdalena, Colombia
+            </address>
+            <a
+              href={BUSINESS.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer">
+              Ver en Google Maps
+            </a>
+          </article>
+
+          <article class="sede-card">
+            <span class="sede-card__icon" aria-hidden="true">
+              <i class="fa-regular fa-clock"></i>
+            </span>
+            <h3>Horario de atención</h3>
+            <p>
+              Lunes a viernes<br />
+              <strong>7:00 a.m. – 12:00 m.</strong> y
+              <strong>2:30 p.m. – 5:00 p.m.</strong>
+            </p>
+            <p>
+              Sábados<br />
+              <strong>8:00 a.m. – 12:00 m.</strong>
+            </p>
+          </article>
+
+          <article class="sede-card">
+            <span class="sede-card__icon" aria-hidden="true">
+              <i class="fa-solid fa-phone"></i>
+            </span>
+            <h3>Contacto</h3>
+            <ul>
+              <li><a href={telefonoHref}>{BUSINESS.telephoneDisplay}</a></li>
+              <li>
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  WhatsApp {BUSINESS.whatsappDisplay}
+                </a>
+              </li>
+              <li><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <SeccionSimple
+      imagePosition="right"
+      title="Visítanos Ya"
+      text="Laboratorio clínico Betty Mercado Niebles en el Centro Histórico de Santa Marta"
+      href="https://api.whatsapp.com/send/?phone=573008897527&text=Bienvenido+al+Chat+de+BMN%2C+como+podemos+ayudarte%3F&type=phone_number&app_absent=0"
+      ctaLabel="Más información"
+      imageSrc="/assets/webp/ubicacion laboratorio clinico betty mercado niebles.png"
+      imageAlt="Fachada y ubicación del Laboratorio Clínico Betty Mercado Niebles en el Centro Histórico de Santa Marta"
+      imageTitle="Ubicación del Laboratorio Clínico Betty Mercado Niebles en Santa Marta"
+      background = "var(--secondary-color)"
+      titleColor = "var(--primary-color)"
+      textColor = "#000"
+      accentColor = "var(--primary-color)"
+      buttonBackground = "var(--primary-color)"
+      buttonColor = "var(--secondary-color)"
+      buttonHoverBackground = "var(--secondary-color)"
+      buttonHoverColor = "var(--primary-color)"
+      imageShadowColor = "var(--primary-color-transp)"
+    />
+  </main>
+</Layout>
+
+<style>
+  .mapa-contenedor {
+    width: 100%;
+    overflow: hidden; /* Necesario para que el iframe respete el border-radius */
+    padding: 40px;
+  }
+
+  .mapa-contenedor iframe {
+    display: block; /* Elimina el pequeño espacio blanco inferior por defecto */
+    width: 100%;
+    height: 400px;
+    border: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.275);
+    border-radius: 16px;
+  }
+
+  /* --- Información de la sede --- */
+  .sede-info {
+    padding: 0 24px 64px;
+  }
+
+  .sede-info__container {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+  }
+
+  .sede-info__header {
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .sede-info__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-family: var(--primary-font);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary-color);
+  }
+
+  .sede-info__eyebrow::before,
+  .sede-info__eyebrow::after {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background-color: var(--primary-color);
+  }
+
+  .sede-info__header h2 {
+    margin: 0;
+    font-family: var(--primary-font);
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    font-weight: 600;
+    color: var(--primary-color);
+  }
+
+  .sede-info__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 20px;
+  }
+
+  .sede-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    border: 1px solid rgba(0, 169, 227, 0.18);
+    border-radius: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 6px 20px rgba(0, 82, 120, 0.06);
+  }
+
+  .sede-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background-color: rgba(0, 169, 227, 0.12);
+    color: var(--primary-color);
+    font-size: 1.2rem;
+  }
+
+  .sede-card h3 {
+    margin: 0;
+    font-family: var(--primary-font);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #16324a;
+  }
+
+  .sede-card address,
+  .sede-card p,
+  .sede-card ul {
+    margin: 0;
+    font-family: var(--secundary-font);
+    font-size: 0.95rem;
+    font-style: normal;
+    line-height: 1.65;
+    color: var(--text-color);
+  }
+
+  .sede-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sede-card a {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+
+  .sede-card a:hover {
+    color: #0077a3;
+  }
+
+  @media (max-width: 600px) {
+    .mapa-contenedor {
+      padding: 20px;
+    }
+
+    .sede-info {
+      padding: 0 16px 48px;
+    }
+  }
+</style>

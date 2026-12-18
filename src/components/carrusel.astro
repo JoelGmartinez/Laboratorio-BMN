@@ -1,0 +1,73 @@
+---
+import Img from './Img.astro';
+---
+
+<section class="clientes">
+        <h2 class="titulo">Alianzas</h2>
+        <div class="slider-card">
+            <div class="slider-cards">
+                <div class="card"><Img title="Insecar" loading="lazy" src="/src/assets/webp/logo-insecar-co.png" alt="Insecar" /></div>
+                <div class="card"><Img title="Cuidamos Tu Salud IPS" loading="lazy" src="/src/assets/webp/logo-cuidamos-tu-salud-ips.png" alt="Cuidamos Tu Salud IPS" /></div>
+                <div class="card"><Img title="Quimico Clinico" loading="lazy" src="/src/assets/webp/logo-quimico-clinico.png" alt="Quimico Clinico" /></div>
+                <div class="card"><Img title="Profamilia" loading="lazy" src="/src/assets/webp/logo-nuevo-profamilia-verde.png" alt="Profamilia" /></div>
+                <div class="card"><Img title="Allianz" loading="lazy" src="/src/assets/webp/allianz-logo.svg" alt="Allianz" /></div>
+                <div class="card"><Img title="MedFit" loading="lazy" src="/src/assets/webp/logo-medfit.webp" alt="MedFit" /></div>
+                <div class="card"><Img title="Kinesis" loading="lazy" src="/src/assets/webp/logo-kinesis.webp" alt="Kinesis" /></div>
+
+                <div class="card"><Img title="Insecar" loading="lazy" src="/src/assets/webp/logo-insecar-co.png" alt="Insecar" /></div>
+                <div class="card"><Img title="Cuidamos Tu Salud IPS" loading="lazy" src="/src/assets/webp/logo-cuidamos-tu-salud-ips.png" alt="Cuidamos Tu Salud IPS" /></div>
+                <div class="card"><Img title="Quimico Clinico" loading="lazy" src="/src/assets/webp/logo-quimico-clinico.png" alt="Quimico Clinico" /></div>
+                <div class="card"><Img title="Profamilia" loading="lazy" src="/src/assets/webp/logo-nuevo-profamilia-verde.png" alt="Profamilia" /></div>
+                <div class="card"><Img title="Allianz" loading="lazy" src="/src/assets/webp/allianz-logo.svg" alt="Allianz" /></div>
+                <div class="card"><Img title="MedFit" loading="lazy" src="/src/assets/webp/logo-medfit.webp" alt="MedFit" /></div>
+                <div class="card"><Img title="Kinesis" loading="lazy" src="/src/assets/webp/logo-kinesis.webp" alt="Kinesis" /></div>
+            </div>
+        </div>
+</section>
+
+<style>
+/* sec3 */
+.clientes {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  min-height: 400px;
+
+}
+
+.slider-card {
+  width: 1100px;
+  overflow: hidden;
+  position: relative;
+}
+.slider-cards {
+  display: flex;
+  animation: scroll 20s linear infinite;
+}
+.slider-cards .card {
+  min-width: 250px;
+}
+.card img {
+  width: 200px;
+  height: 200px;
+  margin: auto;
+  display: block;
+  object-fit: contain;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-250px * 7));
+  }
+}
+
+@media (max-width: 1100px) {
+  .slider-card {
+    width: 100%;
+  }
+}
+</style>

@@ -1,23 +1,142 @@
+---
+import '../styles/global.css';
+import Header from '../components/header.astro';
+import Footer from '../components/footer.astro';
+import Loader from '../components/load.astro';
+import defaultImageBmn from '../assets/webp/LaboratorioClinicoBMN.webp';
+import defaultImageSheq from '../assets/sheq/banner-sheq.webp';
+import logoBmn from '../assets/webp/logo2-bmn-laboratirío-clinico.webp';
+import logoSheq from '../assets/sheq/logo2-sheq.png';
+import {
+  SITE_NAME,
+  SITE_URL,
+  organizationSchema,
+  sheqOrganizationSchema,
+  websiteSchema,
+} from '../data/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  /** URL absoluta o ruta relativa de la imagen para redes sociales */
+  image?: string;
+  imageAlt?: string;
+  /** URL canónica personalizada (por defecto se calcula con la ruta actual) */
+  canonical?: string;
+  headerVariant?: "bmn" | "sheq";
+  footerVariant?: "bmn" | "sheq";
+  /** Tipo Open Graph de la página */
+  type?: "website" | "article" | "profile";
+  /** Excluir la página de los buscadores */
+  noindex?: boolean;
+  /** Uno o varios objetos JSON-LD adicionales para la página */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  image,
+  imageAlt,
+  canonical,
+  headerVariant = "bmn",
+  footerVariant = "bmn",
+  type = "website",
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const isSheq = headerVariant === "sheq";
+const site = Astro.site ?? new URL(SITE_URL);
+
+const pathname =
+  Astro.url.pathname === "/"
+    ? "/"
+    : `${Astro.url.pathname.replace(/\/+$/, "")}/`;
+const canonicalURL = canonical
+  ? new URL(canonical, site).href
+  : new URL(pathname, site).href;
+
+const defaultImage = isSheq ? defaultImageSheq : defaultImageBmn;
+const imageUrl = image
+  ? new URL(image, site).href
+  : new URL(defaultImage.src, site).href;
+const imageAltText =
+  imageAlt ??
+  (isSheq
+    ? "Equipo de Sheq - Salud Ocupacional Integral en Santa Marta"
+    : "Equipo del Laboratorio Clínico Betty Mercado Niebles en Santa Marta");
+
+const bmnLogoUrl = new URL(logoBmn.src, site).href;
+const sheqLogoUrl = new URL(logoSheq.src, site).href;
+const bmnImageUrl = new URL(defaultImageBmn.src, site).href;
+const siteName = isSheq ? "Sheq - Salud Ocupacional Integral" : SITE_NAME;
+const themeColor = isSheq ? "#947bb0" : "#00a9e3";
+const robots = noindex
+  ? "noindex, nofollow"
+  : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+
+const baseSchemas = isSheq
+  ? [
+      organizationSchema(bmnLogoUrl, bmnImageUrl),
+      sheqOrganizationSchema(sheqLogoUrl, imageUrl),
+    ]
+  : [organizationSchema(bmnLogoUrl, bmnImageUrl)];
+const pageSchemas = jsonLd
+  ? Array.isArray(jsonLd)
+    ? jsonLd
+    : [jsonLd]
+  : [];
+const serializedSchemas = [...baseSchemas, websiteSchema(), ...pageSchemas].map(
+  (schema) => JSON.stringify(schema).replace(/</g, "\\u003c")
+);
+---
+
 <!doctype html>
-<html lang="en">
+<html lang="es-CO">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/png" href="/favicon.png" />
+		<link rel="apple-touch-icon" href="/favicon.png" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="robots" content={robots} />
+		<meta name="author" content={siteName} />
+		<meta name="theme-color" content={themeColor} />
+		<link rel="canonical" href={canonicalURL} />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+		<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+
+		<meta property="og:type" content={type} />
+		<meta property="og:site_name" content={siteName} />
+		<meta property="og:locale" content="es_CO" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:image" content={imageUrl} />
+		<meta property="og:image:alt" content={imageAltText} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={imageUrl} />
+		<meta name="twitter:image:alt" content={imageAltText} />
+
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+
+		{serializedSchemas.map((schema) => (
+			<script type="application/ld+json" is:inline set:html={schema}></script>
+		))}
 	</head>
 	<body>
-		<slot />
+		<Loader variant={headerVariant} />
+		<Header variant={headerVariant} />
+			<slot />
+		<Footer variant={footerVariant} />
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

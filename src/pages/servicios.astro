@@ -1,0 +1,289 @@
+---
+import Img from '../components/Img.astro';
+import Layout from '../layouts/Layout.astro';
+import Modal from '../components/modal.astro';
+import serviciosBg from '../assets/webp/DOMICILIO-DE-TOMA-DE-MUESTRA-BMN.png';
+import Resultados from "../components/resultados.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import DecorIcons from "../components/decorIcons.astro";
+import { SERVICES } from "../scripts/servicios";
+import {
+  breadcrumbSchema,
+  servicesItemListSchema,
+  webPageSchema,
+} from "../data/seo";
+
+const serviciosTitle = "Servicios de Laboratorio Clínico en Santa Marta | BMN";
+const serviciosDescription =
+  "Exámenes de laboratorio y chequeos en Santa Marta: Perfil 20, Perfil M, diabetes, Fit Check, BRCA1/BRCA2 y más. Agenda tu cita por WhatsApp.";
+---
+
+<Layout
+  title={serviciosTitle}
+  description={serviciosDescription}
+  jsonLd={[
+    breadcrumbSchema([
+      { name: "Inicio", path: "/" },
+      { name: "Servicios", path: "/servicios/" },
+    ]),
+    webPageSchema({
+      name: serviciosTitle,
+      description: serviciosDescription,
+      path: "/servicios/",
+    }),
+    servicesItemListSchema(),
+  ]}>
+    <main>
+        <section
+          class="servicios-banner"
+          style={`--servicios-bg: url('${serviciosBg.src}');`}>
+          <h1>Laboratorio Clínico Betty Mercado Niebles en Santa Marta</h1>
+        </section>
+        <Resultados />
+
+        <section class="sec2 card1-servicios">
+          <DecorIcons
+            items={[
+              { size: 150, top: "0px", right: "50px", opacity: 0.08, rotate: 20 },
+              { size: 100, bottom: "15%", left: "6%", opacity: 0.2, rotate: -15 },
+            ]}
+          />
+          <div class="content-sec2">
+            <h2 class="titulo">Portafolio de Servicios</h2>
+            <p class="servicios-intro">
+              Realizamos exámenes de laboratorio clínico, chequeos preventivos y
+              pruebas especiales en Santa Marta. Explora cada servicio para
+              conocer los exámenes incluidos y su precio, o
+              <a href="/sede">visítanos en nuestra sede</a>.
+            </p>
+            <div class="galeria">
+              {SERVICES.map((service) => (
+                <ServiceCard service={service} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <Modal services={SERVICES} />
+
+        <Resultados
+          title="¡Pregunta por el examen que necesitas!"
+          text=""
+          href="https://wa.me/573008897527"
+          label="Contacto"
+          icon="fa-brands fa-whatsapp"
+          linkTitle="Pregunta por el examen que necesitas"
+        />
+        <section>
+          <div class="p-servicios">
+            <DecorIcons
+              items={[
+                { size: 180, top: "-40px", right: "-30px", opacity: 0.08, rotate: 25 },
+                { size: 100, bottom: "10%", left: "4%", opacity: 0.12, rotate: -20 },
+              ]}
+            />
+            <div class="p-servicios-img">
+              <Img title="Doctora Betty Mercado Niebles Bacterióloga" src="/assets/webp/Equipo-de-confianza.webp" alt="Doctora Betty Mercado Niebles Bacterióloga Gerente del BMN, realizando exámenes médicos" />
+            </div>
+            <div class="p-servicios-p">
+                <h2>Compromiso y Dedicación</h2>
+                <p>El equipo de profesionales del Laboratorio Clínico Betty Mercado Niebles se destaca por su dedicación y compromiso, avalados por años de experiencia en el campo.</p>
+                <p>Trabajamos para brindar seguridad y confianza mediante un servicio de alta calidad para todos nuestros usuarios.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec-brca" aria-label="Pruebas genéticas BRCA1 y BRCA2">
+          <DecorIcons
+            items={[
+              { size: 160, left: "4%", top: "10%", opacity: 0.08, rotate: -15 },
+              { size: 100, right: "5%", bottom: "8%", opacity: 0.1, rotate: 25 },
+            ]}
+          />
+          <div class="brca">
+            <Img src="/assets/webp/BRCA1 - BRCA2.webp" alt="Pruebas genéticas BRCA1 y BRCA2 en el Laboratorio Clínico BMN, Santa Marta" />
+            <Img src="/assets/webp/BRCA1 - BRCA2 que es.webp" alt="Información sobre qué son las pruebas genéticas BRCA1 y BRCA2" />
+            <Img src="/assets/webp/BRCA1 - BRCA2 - Pruebas genéticas.webp" alt="Pruebas genéticas BRCA1 y BRCA2 disponibles en BMN" />
+          </div>
+        </section>
+      </main>
+
+</Layout>
+
+<style>
+    /*Banner*/
+.servicios-banner {
+    height: 80vh;
+    width: 100%;
+    background: var(--servicios-bg);
+    background-position: 90% 0%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+  .servicios-banner h1{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .card1-servicios{
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    margin-top: 50px;
+  }
+
+  .card1-servicios .content-sec2 {
+    position: relative;
+    z-index: 1;
+  }
+
+  .servicios-intro {
+    max-width: 720px;
+    margin: -22px auto 32px;
+    padding: 0 16px;
+    text-align: center;
+    font-family: var(--secundary-font);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text-color);
+  }
+
+  .servicios-intro a {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .p-servicios{
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    width: 900px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    gap: 80px;
+    border-radius: 20px;
+    padding: 10px;
+    margin-top: 50px;
+    background-color: rgb(249, 252, 255);
+  }
+  .p-servicios-img{
+    position: relative;
+    z-index: 1;
+    width: 400px;
+    text-align: center;
+    overflow: hidden;
+    border-radius: 20px;
+
+  }
+  .p-servicios-img img{
+    width:100%;
+    transition: all ease .5s;
+  }
+  .p-servicios-img img:hover{
+    scale: 1.05;
+  }
+  .p-servicios-p{
+    position: relative;
+    z-index: 1;
+    width: 350px;
+  }
+
+  .p-servicios-p h2{
+    font-family: var(--primary-font);
+    font-weight: 600;
+    font-size: 30px;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .p-servicios-p p{
+    font-family: var(--secundary-font);
+    font-size: 16px;
+    text-align: justify;
+    word-spacing: 1px;
+  }
+  .p-servicios-p p + p{
+    margin-top: 1rem;
+  }
+  .sec-brca{
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .brca{
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    width: 1000px;
+    gap: 20px;
+  }
+  .brca img{
+    height: 350px;
+    border-radius: 20px;
+    transition: all ease .3s;
+  }
+  .brca img:hover{
+    scale: 1.03;
+  }
+
+  @media(max-width: 900px){
+    .p-servicios{
+      width: 90%;
+    }
+  }
+
+  @media(max-width: 730px){
+    .p-servicios{
+      flex-direction: column;
+      gap: 50px;
+    }
+
+    .p-servicios-img{
+      width: 80%;
+    }
+    .p-servicios-p{
+      width: 95%;
+      
+    }
+    
+    .brca{
+      flex-direction: column;
+    }
+    .brca img{
+      width: 90%;
+      height: auto;
+    }
+
+    .titulo{
+      font-size: 35px;
+    }
+  }
+
+  @media(max-width: 400px){
+    .servicios-banner {
+      background-position: 20% 30%;
+      
+    }
+  }
+</style>

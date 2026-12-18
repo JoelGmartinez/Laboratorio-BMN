@@ -1,0 +1,430 @@
+---
+import DecorIcons from "./decorIcons.astro";
+import { FAQS, type FaqItem } from "../data/faq";
+
+/**
+ * PreguntasFrecuentes.astro
+ * Acordeón de preguntas frecuentes con <details> / <summary> nativos
+ * (funciona sin JavaScript). Usa el atributo `name` de <details> para que
+ * solo se abra una pregunta a la vez.
+ *
+ * Uso por defecto:
+ *   <PreguntasFrecuentes />
+ *
+ * Uso personalizado:
+ *   <PreguntasFrecuentes
+ *     title="Preguntas frecuentes"
+ *     items={[
+ *       { question: "¿...?", answer: "..." },
+ *       ...
+ *     ]}
+ *   />
+ */
+
+interface Props {
+  id?: string;
+  title?: string;
+  subtitle?: string;
+  items?: FaqItem[];
+  /** Índice de la pregunta abierta inicialmente (-1 = todas cerradas) */
+  defaultOpen?: number;
+  /** Fondo de la sección */
+  background?: string;
+  /** Color del título */
+  titleColor?: string;
+  /** Color del texto de preguntas y respuestas */
+  textColor?: string;
+  /** Color de acento (numeración, icono, bordes activos) */
+  accentColor?: string;
+  /** Fondo de cada tarjeta */
+  cardBackground?: string;
+  /** Color del borde de las tarjetas */
+  borderColor?: string;
+  /** Mostrar botón hacia la página de preguntas frecuentes */
+  showCta?: boolean;
+  /** Texto del botón */
+  ctaLabel?: string;
+  /** Destino del botón */
+  ctaHref?: string;
+  /** Fondo del botón */
+  ctaBackground?: string;
+  /** Color del texto del botón */
+  ctaColor?: string;
+  /** Fondo del botón al pasar el cursor */
+  ctaHoverBackground?: string;
+  /** Color del texto del botón al pasar el cursor */
+  ctaHoverColor?: string;
+}
+
+const {
+  id,
+  title = "Preguntas frecuentes",
+  subtitle = "",
+  items = FAQS,
+  defaultOpen = 0,
+  background = "var(--secondary-color)",
+  titleColor = "var(--primary-color)",
+  textColor = "#163022",
+  accentColor = "var(--primary-color)",
+  cardBackground = "#ffffff",
+  borderColor = "rgba(0, 169, 227, 0.22)",
+  showCta = true,
+  ctaLabel = "Ver todas las preguntas frecuentes",
+  ctaHref = "/preguntasFrecuentes",
+  ctaBackground = "var(--faq-accent-color, var(--primary-color))",
+  ctaColor = "#ffffff",
+  ctaHoverBackground = "var(--faq-card-bg, #ffffff)",
+  ctaHoverColor = "var(--faq-accent-color, var(--primary-color))",
+} = Astro.props;
+
+const uid = id ?? `faq-${Math.random().toString(36).slice(2, 8)}`;
+const titleId = `${uid}-title`;
+
+const themeStyle = [
+  `--faq-bg: ${background}`,
+  `--faq-title-color: ${titleColor}`,
+  `--faq-text-color: ${textColor}`,
+  `--faq-accent-color: ${accentColor}`,
+  `--faq-card-bg: ${cardBackground}`,
+  `--faq-border-color: ${borderColor}`,
+  `--faq-cta-bg: ${ctaBackground}`,
+  `--faq-cta-color: ${ctaColor}`,
+  `--faq-cta-hover-bg: ${ctaHoverBackground}`,
+  `--faq-cta-hover-color: ${ctaHoverColor}`,
+].join("; ");
+---
+
+<section class="faq" style={themeStyle} aria-labelledby={titleId}>
+  <DecorIcons 
+       items={[
+        { size: 180, bottom: '10px', right: '0px', opacity: 0.08, rotate: 20 },
+        { size: 100, bottom: '15%', left: '6%', opacity: 0.2, rotate: -15 },
+        { size: 100, top: '5%', left: '20%', opacity: 0.2, rotate: -15 },
+      ]}
+       />
+  <div class="faq__container">
+    <header class="faq__header">
+      <h2 id={titleId} class="faq__title">{title}</h2>
+      {subtitle && <p class="faq__subtitle">{subtitle}</p>}
+    </header>
+
+    <div class="faq__list">
+      {items.map((item, index) => (
+        <details
+          class="faq__item"
+          name={uid}
+          open={index === defaultOpen}
+        >
+          <summary class="faq__trigger">
+            <span class="faq__number" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span class="faq__question-text">{item.question}</span>
+            <span class="faq__icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              >
+                <line
+                  class="faq__icon-vertical"
+                  x1="12"
+                  y1="5"
+                  x2="12"
+                  y2="19"
+                />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+            </span>
+          </summary>
+
+          <div class="faq__panel">
+            <div class="faq__panel-inner">
+              <p>{item.answer}</p>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+
+    {showCta && (
+      <div class="faq__footer">
+        <a href={ctaHref} class="faq__cta">
+          {ctaLabel} <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .faq {
+    background-color: #f3f9fd;
+    padding: 70px 20px;
+    position: relative;
+    isolation: isolate; /* crea stacking context para que los iconos (z-index:-1) queden sobre el fondo */
+  }
+
+  .faq__container {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1; 
+  }
+
+  .faq__header {
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  .faq__title {
+    color: var(--faq-title-color, var(--primary-color));
+    font-family: var(--primary-font, "Rubik", sans-serif);
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .faq__subtitle {
+    margin-top: 12px;
+    color: var(--faq-text-color, #ffffff);
+    font-family: var(--secundary-font, "Roboto", sans-serif);
+    font-size: 1rem;
+    line-height: 1.5;
+    opacity: 0.8;
+  }
+
+  .faq__list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .faq__item {
+    interpolate-size: allow-keywords;
+    overflow: hidden;
+    background-color: var(--faq-card-bg, #ffffff);
+    border: 1px solid var(--faq-border-color, rgba(0, 169, 227, 0.22));
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .faq__item[open] {
+    border-color: var(--faq-accent-color, var(--primary-color));
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Animación de altura en navegadores que soportan ::details-content */
+  .faq__item::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.3s ease,
+      content-visibility 0.3s allow-discrete;
+  }
+
+  .faq__item[open]::details-content {
+    block-size: auto;
+  }
+
+  .faq__trigger {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 20px 22px;
+    color: var(--faq-text-color, #163022);
+    font-family: var(--primary-font, "Rubik", sans-serif);
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.4;
+    list-style: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+
+  .faq__trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__trigger:hover {
+    color: var(--faq-accent-color, var(--primary-color));
+  }
+
+  .faq__trigger:focus-visible {
+    outline: 2px solid var(--faq-accent-color, var(--primary-color));
+    outline-offset: -2px;
+    border-radius: 16px;
+  }
+
+  .faq__number {
+    flex-shrink: 0;
+    min-width: 1.7rem;
+    color: var(--faq-accent-color, var(--primary-color));
+    font-family: var(--tertiary-font, monospace);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    opacity: 0.65;
+  }
+
+  .faq__question-text {
+    flex: 1;
+  }
+
+  .faq__icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    color: var(--faq-accent-color, var(--primary-color));
+    border: 1.5px solid var(--faq-accent-color, var(--primary-color));
+    border-radius: 50%;
+    background-color: transparent;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .faq__icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .faq__icon-vertical {
+    transform-origin: center;
+    transition:
+      transform 0.25s ease,
+      opacity 0.25s ease;
+  }
+
+  .faq__item[open] .faq__icon {
+    color: var(--faq-card-bg, #ffffff);
+    background-color: var(--faq-accent-color, var(--primary-color));
+  }
+
+  .faq__item[open] .faq__icon-vertical {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+
+  .faq__panel-inner {
+    overflow: hidden;
+  }
+
+  .faq__panel-inner p {
+    margin: 0;
+    padding: 0 22px 22px 62px;
+    color: var(--faq-text-color, #ffffff);
+    font-family: var(--secundary-font, "Roboto", sans-serif);
+    font-size: 0.98rem;
+    line-height: 1.6;
+    opacity: 0.85;
+  }
+
+  .faq__footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 36px;
+  }
+
+  .faq__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    max-width: 100%;
+    padding: 12px 28px;
+    border: 2px solid var(--faq-cta-bg, var(--faq-accent-color, var(--primary-color)));
+    border-radius: 50px;
+    background-color: var(--faq-cta-bg, var(--faq-accent-color, var(--primary-color)));
+    color: var(--faq-cta-color, #ffffff);
+    font-family: var(--primary-font, "Rubik", sans-serif);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .faq__cta span {
+    transition: transform 0.2s ease;
+  }
+
+  .faq__cta:hover {
+    background-color: var(--faq-cta-hover-bg, var(--faq-card-bg, #ffffff));
+    border-color: var(--faq-cta-hover-bg, var(--faq-card-bg, #ffffff));
+    color: var(--faq-cta-hover-color, var(--faq-accent-color, var(--primary-color)));
+  }
+
+  .faq__cta:hover span {
+    transform: translateX(4px);
+  }
+
+  .faq__cta:focus-visible {
+    outline: 2px solid var(--faq-accent-color, var(--primary-color));
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 520px) {
+    .faq {
+      padding: 50px 16px;
+    }
+
+    .faq__header {
+      margin-bottom: 28px;
+    }
+
+    .faq__trigger {
+      gap: 12px;
+      padding: 16px;
+      font-size: 0.98rem;
+    }
+
+    .faq__number {
+      min-width: 1.3rem;
+      font-size: 0.72rem;
+    }
+
+    .faq__icon {
+      width: 28px;
+      height: 28px;
+    }
+
+    .faq__panel-inner p {
+      padding: 0 16px 18px;
+    }
+
+    .faq__footer {
+      margin-top: 28px;
+    }
+
+    .faq__cta {
+      padding: 11px 22px;
+      font-size: 0.92rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq__item,
+    .faq__trigger,
+    .faq__icon,
+    .faq__icon-vertical,
+    .faq__cta,
+    .faq__cta span,
+    .faq__item::details-content {
+      transition: none;
+    }
+  }
+</style>

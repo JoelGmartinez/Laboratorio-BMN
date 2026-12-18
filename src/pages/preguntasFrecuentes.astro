@@ -1,0 +1,36 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Resultados from "../components/resultados.astro";
+import Banner2 from "../components/banner2.astro";
+import PreguntasFrecuentes from "../components/preguntasFrecuentes.astro";
+import DecorIcons from "../components/decorIcons.astro";
+import Img from "../components/Img.astro";
+import { FAQS } from "../data/faq";
+import { breadcrumbSchema, faqSchema } from "../data/seo";
+
+const faqTitle = "Preguntas Frecuentes | Laboratorio Clínico BMN Santa Marta";
+const faqDescription =
+  "Resuelve tus dudas sobre exámenes, resultados en línea, horarios, ubicación y servicios del Laboratorio Clínico Betty Mercado Niebles en Santa Marta.";
+---
+
+<Layout
+  title={faqTitle}
+  description={faqDescription}
+  jsonLd={[
+    breadcrumbSchema([
+      { name: "Inicio", path: "/" },
+      { name: "Preguntas frecuentes", path: "/preguntasFrecuentes/" },
+    ]),
+    faqSchema(FAQS),
+  ]}
+>
+  <main>
+    <Banner2 title="Preguntas Frecuentes" subtitle="Resolvemos tus dudas" />
+    <Resultados />
+    <PreguntasFrecuentes showCta={false} />
+  </main>
+</Layout>
+
+<style>
+  
+</style>

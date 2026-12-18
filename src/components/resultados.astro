@@ -1,0 +1,97 @@
+---
+interface Props {
+  title?: string;
+  text?: string;
+  href?: string;
+  label?: string;
+  linkTitle?: string;
+  icon?: string;
+}
+
+const {
+  title = "Mira y descarga tus resultados en línea",
+  text = "En solo segundos.",
+  href = "http://190.85.45.218/baxweb/Principal/PRINCIPAL.php",
+  label = "Ver Resultados",
+  linkTitle = "Mira y descarga tus resultados médicos",
+  icon = "",
+} = Astro.props;
+---
+
+<section class="bg-resultadosweb">
+  <div class="resultadosweb">
+    <div class="text-resultadosweb">
+      <h2>{title}</h2>
+      {text ? <p>{text}</p> : null}
+    </div>
+    <a
+      title={linkTitle}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer">
+      {icon ? <i class={icon} aria-hidden="true" style="font-size: 1.5rem; margin-right: 10px"></i> : null}{label}
+    </a>
+  </div>
+</section>
+
+<style>
+  /*Resultados Web*/
+  .bg-resultadosweb {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    min-height: 150px;
+  }
+  .resultadosweb {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-wrap: wrap;
+    min-height: 150px;
+  }
+  .text-resultadosweb h2 {
+    color: var(--secondary-color);
+    font-size: 2rem;
+    font-family: var(--primary-font);
+    font-weight: 600;
+  }
+
+  .resultadosweb a {
+    margin-top: 10px;
+    padding: 10px 50px;
+    border-radius: 20px;
+    border: 2px solid var(--secondary-color);
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    font-size: 1.2rem;
+    font-weight: 600;
+    transition: all ease 0.5s;
+  }
+  .resultadosweb a:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+  }
+
+  @media (max-width: 600px) {
+    .resultadosweb {
+      padding: 15px;
+    }
+    .text-resultadosweb {
+      text-align: center;
+      font-size: 80%;
+    }
+  }
+
+  @media (max-width: 300px) {
+    .text-resultadosweb h2 {
+      font-size: 1.4rem;
+    }
+  }
+
+  @media (max-width: 270px) {
+    .resultadosweb a {
+      padding: 10px 30px;
+      font-size: 1.2rem;
+      text-align: center;
+    }
+  }
+</style>

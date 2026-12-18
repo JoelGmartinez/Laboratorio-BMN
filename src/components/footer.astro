@@ -1,0 +1,436 @@
+---
+import Img from './Img.astro';
+
+interface Props {
+  variant?: "bmn" | "sheq";
+}
+
+const { variant = "bmn" } = Astro.props;
+const isSheq = variant === "sheq";
+const year = new Date().getFullYear();
+---
+
+<footer
+  class:list={["footer", { "footer--sheq": isSheq }]}
+  id="footer">
+  <div class="footer__container">
+    {isSheq ? (
+      <>
+        <Img
+          src="/assets/sheq/favicon.webp"
+          loading="lazy"
+          alt="Logo Sheq - Salud Ocupacional Integral"
+        />
+
+        <div class="footer__soporte footer__soporte-sheq">
+          <h3>Contacto</h3>
+          <ul>
+            <li><i class="fa-solid fa-user" aria-hidden="true"></i>Rafael Quintero</li>
+            <li>
+              <a
+                title="WhatsApp Rafael Quintero"
+                aria-label="WhatsApp Rafael Quintero"
+                href="https://wa.me/573005511329"
+                target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>(+57) 300 551 1329
+              </a>
+            </li>
+            <li>
+              <a
+                title="Correo Rafael Quintero"
+                href="mailto:rafaelquinterom1@hotmail.com">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>rafaelquinterom1@hotmail.com
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer__soporte footer__soporte-sheq">
+          <h3>Contacto</h3>
+          <ul>
+            <li><i class="fa-solid fa-user" aria-hidden="true"></i>Giovanni Hincapie</li>
+            <li>
+              <a
+                title="WhatsApp Giovanni Hincapie"
+                aria-label="WhatsApp Giovanni Hincapie"
+                href="https://wa.me/573014176815"
+                target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>(+57) 301 417 6815
+              </a>
+            </li>
+            <li>
+              <a
+                title="Correo Giovanni Hincapie"
+                href="mailto:giovannihincapie@hotmail.com">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>giovannihincapie@hotmail.com
+              </a>
+            </li>
+          </ul>
+        </div>
+      </>
+    ) : (
+      <>
+        <a
+        title="Sitio web BMN"
+        href="https://bmn.com.co"
+        target="_blank"
+        rel="noopener noreferrer">
+          <Img
+            title="Logo Laboratorio Clínico Betty Mercado Niebles"
+            src="/assets/webp/logoBlanco.webp"
+            loading="lazy"
+            alt="Laboratorio Clínico Betty Mercado Niebles en Santa Marta"
+          />
+        </a>
+
+        <div class="footer__soporte">
+          <h3>Contacto</h3>
+          <ul>
+            <li>
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              <a href="tel:+576054216795">605 421 6795</a>
+            </li>
+            <li>
+              <a
+                title="Whatsapp Laboratorio Clínico Betty Mercado Niebles"
+                href="https://api.whatsapp.com/send/?phone=573008897527&text=Bienvenido+al+Chat+de+BMN%2C+como+podemos+ayudarte%3F&type=phone_number&app_absent=0"
+                target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>(+57) 300 889 7527
+              </a>
+            </li>
+            <li>
+              <a
+                title="Correo Laboratorio Clínico Betty Mercado Niebles"
+                href="mailto:bettymerlab2011@hotmail.com">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>bettymerlab2011@hotmail.com
+              </a>
+            </li>
+            <li>
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <a
+                title="Ficha de Google Laboratorio Clínico Betty Mercado Niebles"
+                href="https://maps.app.goo.gl/tpjYBw6adgBWpaGW7"
+                target="_blank"
+                rel="noopener noreferrer">
+                Calle 21 # 3-73 Centro
+                Histórico Santa Marta - Colombia
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer__soporte footer__soporte--horario">
+          <h3>Horario de Atención</h3>
+          <ul>
+            <li>
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>Lunes a Viernes: 7:00 a.m -
+              12:00 p.m - 2:30 p.m - 5:00 p.m
+            </li>
+            <li>
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>Sábado: 8:00 a.m - 12:00 p.m
+            </li>
+          </ul>
+        </div>
+
+        <nav class="footer__soporte footer__nav" aria-label="Enlaces del sitio">
+          <h3>Enlaces</h3>
+          <ul>
+            <li><a href="/servicios">Servicios de laboratorio clínico</a></li>
+            <li><a href="/nosotros">Nosotros</a></li>
+            <li><a href="/sede">Sede y ubicación</a></li>
+            <li><a href="/preguntasFrecuentes">Preguntas frecuentes</a></li>
+            <li><a href="/sheq">Sheq - Salud Ocupacional Integral</a></li>
+          </ul>
+        </nav>
+      </>
+    )}
+  </div>
+
+  <ul class="footer__social">
+    {isSheq ? (
+      <>
+        <li>
+          <a
+            title="Instagram Sheq - Salud Ocupacional Integral"
+            aria-label="Instagram Sheq - Salud Ocupacional Integral"
+            href="https://www.instagram.com/sheq_saludocupacionalintegral/"
+            target="_blank"
+            rel="noopener noreferrer">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <a
+            title="Whatsapp Sheq - Salud Ocupacional Integral"
+            aria-label="Whatsapp Sheq - Salud Ocupacional Integral"
+            href="https://wa.link/mt94u3"
+            target="_blank"
+            rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          </a>
+        </li>
+      </>
+    ) : (
+      <>
+        <li>
+          <a
+            title="Facebook Laboratorio Clínico Betty Mercado Niebles"
+            aria-label="Facebook Laboratorio Clínico Betty Mercado Niebles"
+            href="https://www.facebook.com/bmnlaboratorioclinico"
+            target="_blank"
+            rel="noopener noreferrer">
+            <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <a
+            title="Instagram Laboratorio Clínico Betty Mercado Niebles"
+            aria-label="Instagram Laboratorio Clínico Betty Mercado Niebles"
+            href="https://www.instagram.com/bmnlaboratorio/"
+            target="_blank"
+            rel="noopener noreferrer">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <a
+            title="Whatsapp Laboratorio Clínico Betty Mercado Niebles"
+            aria-label="Whatsapp Laboratorio Clínico Betty Mercado Niebles"
+            href="https://api.whatsapp.com/send/?phone=573008897527&text=Bienvenido+al+Chat+de+BMN%2C+como+podemos+ayudarte%3F&type=phone_number&app_absent=0"
+            target="_blank"
+            rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          </a>
+        </li>
+      </>
+    )}
+  </ul>
+
+  <div class="copyright">
+    <p>
+      &copy; Copyright {year}.
+      <strong>{isSheq ? "Sheq" : "BMN"}</strong>
+      Todos los derechos reservados
+    </p>
+    <a href="https://joelmg.netlify.app" target="_blank" rel="noopener noreferrer">
+      Desarrollado Por Joel Martínez Gómez
+    </a>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background-color: var(--primary-color);
+    border-radius: 50px 50px 0 0;
+   
+  }
+
+  .footer__container {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 30px;
+    color: var(--secondary-color);
+    font-family:
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+  }
+
+  .footer__container img {
+    width: 180px;
+    margin-right: 50px;
+  }
+
+  .footer__soporte {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    width: min(300px, 100%);
+  }
+
+  .footer__soporte h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+  }
+
+  .footer__soporte ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+  }
+
+  .footer__soporte ul li {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .footer__soporte ul li a {
+    display: inline-flex;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+    outline: none;
+    overflow-wrap: anywhere;
+  }
+
+  .footer__soporte ul li i {
+    font-size: 20px;
+    margin-right: 10px;
+    color: var(--secondary-color);
+    flex-shrink: 0;
+  }
+
+  .footer__soporte ul li a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .footer__social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    height: 50px;
+    list-style: none;
+  }
+
+  .footer__social a i {
+    font-size: 24px;
+    color: var(--secondary-color);
+    padding: 10px;
+    margin-left: -5px;
+  }
+
+  .copyright {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--secondary-color);
+    font-size: 12px;
+    padding: 10px 20px;
+  }
+
+  .copyright::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left:40px;
+    right: 40px;
+    height: 1px;
+    background-color: var(--secondary-color);
+    opacity: 0.3;
+  }
+
+  .copyright p {
+    margin: 0 10px;
+  }
+
+  .copyright strong {
+    color: var(--secondary-color);
+    margin: 0 5px;
+  }
+
+  /* Responsive */
+  @media (max-width: 1000px) {
+    .footer__container {
+      padding: 25px;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .footer__soporte--horario {
+      margin-top: 20px;
+    }
+  }
+
+  @media (max-width: 580px) {
+    .footer__container {
+      gap: 20px;
+    }
+
+    .footer__container img {
+      margin-right: 0;
+    }
+
+    .copyright {
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .copyright {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 300px) {
+    .footer__container {
+      padding: 10px;
+    }
+
+    .footer__soporte {
+      width: 90%;
+    }
+  }
+
+  @media (max-width: 200px) {
+    .footer__container img {
+      width: 120px;
+    }
+  }
+
+  /* Variante Sheq */
+  .footer--sheq {
+    background-color: var(--primary-sheq-color);
+  }
+
+  .footer--sheq .footer__container {
+    padding: 30px 30px 0;
+    color: var(--secondary-color);
+  }
+
+  .footer--sheq .footer__soporte ul li i {
+    color: var(--tercer-sheq-color, #efca3c);
+  }
+
+  .footer--sheq .footer__social a i {
+    color: var(--secondary-sheq-color, #90bc76);
+    font-size: 28px;
+  }
+
+  .footer--sheq .copyright {
+    background-color: var(--primary-sheq-color, #9987ae);
+  }
+
+  .footer--sheq .copyright strong {
+    color: var(--tercer-sheq-color, #efca3c);
+  }
+
+  @media (max-width: 500px) {
+    .footer--sheq .footer__soporte-sheq {
+      margin-left: 60px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .footer--sheq .footer__soporte-sheq {
+      margin-left: 0;
+    }
+  }
+</style>

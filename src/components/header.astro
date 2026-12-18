@@ -1,0 +1,443 @@
+---
+import Img from "./Img.astro";
+
+interface Props {
+  variant?: "bmn" | "sheq";
+}
+
+const { variant = "bmn" } = Astro.props;
+const isSheq = variant === "sheq";
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const isActive = (href: string) => currentPath === href;
+---
+
+<header class="header">
+  {isSheq ? (
+    <nav class="nav nav-sheq">
+      <a title="Inicio" href="/" class="logo logo-sheq">
+        <Img
+          title="Sheq"
+          src="/assets/sheq/logo2-sheq.png"
+          alt="Sheq - Salud Ocupacional Integral"
+          loading="eager"
+        />
+      </a>
+      <button class="b-submenu" type="button" aria-label="Abrir menú">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
+      <ul class="nav-menu">
+        <li class="nav-menu-item">
+          <a
+            title="Inicio"
+            href="/"
+            class:list={["nav-menu-link", "nav-link", "link-sheq", { "is-active": isActive("/") }]}
+            aria-current={isActive("/") ? "page" : undefined}>
+            Inicio
+          </a>
+        </li>
+        <li class="nav-menu-item">
+          <a
+            title="Servicios"
+            href="#nuestros-servicios"
+            class="nav-menu-link nav-link link-sheq">
+            Servicios
+          </a>
+        </li>
+        <li class="nav-menu-item">
+          <a
+            title="Contacto Sheq - Salud Ocupacional Integral"
+            href="https://wa.link/mt94u3"
+            class="agendar agendar2 nav-menu-link">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true" style="font-size: 1.5rem; margin-right: 10px;"></i>
+            Contacto
+          </a>
+        </li>
+      </ul>
+    </nav>
+  ) : (
+    <nav class="nav">
+      <a title="Inicio" href="/" class="logo">
+        <Img
+          title="Logo BMN"
+          src="/assets/webp/logo2-bmn-laboratirío-clinico.webp"
+          alt="Logo del Laboratorio Clínico Betty Mercado Niebles"
+          loading="eager"
+        />
+      </a>
+      <button class="b-submenu" type="button" aria-label="Abrir menú">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
+      <ul class="nav-menu">
+        <li class="nav-menu-item">
+          <a
+            title="Inicio"
+            href="/"
+            class:list={["nav-menu-link", "nav-link", { "is-active": isActive("/") }]}
+            aria-current={isActive("/") ? "page" : undefined}>
+            Inicio
+          </a>
+        </li>
+        <li class="nav-menu-item">
+          <a
+            title="Servicios"
+            href="/servicios"
+            class:list={["nav-menu-link", "nav-link", { "is-active": isActive("/servicios") }]}
+            aria-current={isActive("/servicios") ? "page" : undefined}>
+            Servicios
+          </a>
+        </li>
+        <li class="nav-menu-item">
+          <a
+            title="Nosotros"
+            href="/nosotros"
+            class:list={["nav-menu-link", "nav-link", { "is-active": isActive("/nosotros") }]}
+            aria-current={isActive("/nosotros") ? "page" : undefined}>
+            Nosotros
+          </a>
+        </li>
+        <li class="nav-menu-item">
+          <a
+            title="Sede"
+            href="/sede"
+            class:list={["nav-menu-link", "nav-link", { "is-active": isActive("/sede") }]}
+            aria-current={isActive("/sede") ? "page" : undefined}>
+            Sede
+          </a>
+        </li>
+        
+        <li class="nav-menu-item">
+          <a
+            title="Whatsapp Laboratorio Clínico Betty Mercado Niebles"
+            href="https://api.whatsapp.com/send/?phone=573008897527&text=Bienvenido+al+Chat+de+BMN%2C+como+podemos+ayudarte%3F&type=phone_number&app_absent=0"
+            class="agendar nav-menu-link">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true" style="font-size: 1.5rem; margin-right: 10px;"></i>
+            Contacto
+          </a>
+        </li>
+      </ul>
+    </nav>
+  )}
+</header>
+
+<style>
+  .header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    padding: 0 12px;
+    position: fixed;
+    top: 15px;
+    left: 0;
+    z-index: 100;
+  }
+  .nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 50px;
+    background-color: var(--secondary-color);
+    height: 70px;
+    width: 70%;
+    max-width: 100%;
+    border-radius: 20px;
+    box-shadow: 1px 1px 5px 0px #00a7e48a;
+  }
+
+  .logo img {
+    width: 180px;
+  }
+
+  .nav-menu {
+    display: flex;
+    list-style: none;
+    
+  }
+
+  .nav-menu-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 13px;
+    margin: 0 5px;
+    width: max-content;
+  }
+
+   .nav-menu-item a{
+    font-family: var(--primary-font);
+  }
+
+  .nav-menu-item .agendar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--secondary-color);
+    font-family: var(--primary-font);
+    border-radius: 30px;
+    width: 130px;
+    padding: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 0;
+    transition: all ease 0.3s;
+    background-color: #00d757;
+  }
+  .agendar:hover {
+    background-color: var(--primary-color);
+  }
+  .agendar2:hover {
+    background-color: #efca3c;
+  }
+
+  .nav-link {
+    color: var(--primary-color);
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 8px 10px;
+    margin: 5px 10px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+  }
+
+  .nav-link:hover,
+  .nav-link:active,
+  .nav-link[aria-current="page"],
+  .nav-link.is-active {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+  }
+
+  .nav-link:active {
+    transform: translateY(1px);
+  }
+
+  /* Variante Sheq */
+  .nav-sheq {
+    height: 75px;
+  }
+
+  .nav-sheq .logo-sheq img {
+    width: 130px;
+  }
+
+  .nav-sheq .link-sheq {
+    color: var(--primary-sheq-color, #9987ae);
+    font-size: 1.1rem;
+  }
+
+  .nav-sheq .link-sheq:hover,
+  .nav-sheq .link-sheq:active,
+  .nav-sheq .link-sheq[aria-current="page"],
+  .nav-sheq .link-sheq.is-active {
+    background-color: var(--secondary-sheq-color, #90bc76);
+    color: var(--secondary-color);
+  }
+
+  .agendar:active {
+    transform: translateY(1px);
+  }
+
+  .b-submenu {
+    transition: transform 0.15s ease;
+  }
+
+  .b-submenu:active {
+    transform: scale(0.92);
+  }
+
+  .nav-sheq .b-submenu {
+    color: var(--primary-sheq-color, #9987ae);
+  }
+
+  /*submenú*/
+  .b-submenu {
+    color: var(--primary-color);
+    background: none;
+    border: none;
+    font-size: 30px;
+    padding: 0 10px;
+    line-height: 0px;
+    cursor: pointer;
+    display: none;
+  }
+
+  @media (min-width: 1700px) {
+    .nav {
+      padding: 0px 200px;
+    }
+  }
+
+  @media (max-width: 1200px) {
+    .nav {
+      width: 90%;
+      padding: 0px 28px;
+    }
+    .logo img {
+      width: 155px;
+    }
+    .nav-link {
+      font-size: 15px;
+      margin: 5px 5px;
+      padding: 8px 8px;
+    }
+    .nav-menu-item {
+      margin: 0 2px;
+    }
+    .nav-menu-item .agendar {
+      font-size: 0.85rem;
+      width: 120px;
+      padding: 9px;
+    }
+  }
+
+  /* submenú - menú Responsive*/
+  @media (max-width: 960px) {
+    .nav {
+      justify-content: space-between;
+      padding: 0px 20px;
+      width: 100%;
+      max-width: 760px;
+      height: 64px;
+      position: relative;
+    }
+    .nav-sheq {
+      height: 68px;
+    }
+    .logo img {
+      width: 145px;
+    }
+    .nav-sheq .logo-sheq img {
+      width: 120px;
+    }
+
+    .b-submenu {
+      display: block;
+    }
+
+    .nav-menu {
+      position: absolute;
+      top: 105%;
+      left: 0;
+      right: 0;
+      width: 100%;
+      margin: 0;
+      padding: 0 14px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2px;
+      background-color: var(--secondary-color);
+      border-radius: 20px 20px 20px 20px;
+      box-shadow: 1px 4px 8px 0px #00a7e48a;
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition:
+        max-height 0.35s ease,
+        opacity 0.25s ease,
+        transform 0.35s ease,
+        visibility 0.35s,
+        padding 0.35s ease;
+    }
+
+    .nav-menu_visible {
+      max-height: 420px;
+      padding: 10px 14px 14px;
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .nav-menu-item {
+      margin: 0;
+      width: 100%;
+    }
+
+    .nav-menu-item,
+    .nav-menu-item a {
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    .nav-link {
+      font-size: 16px;
+      line-height: 1.4;
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .nav-sheq .link-sheq {
+      font-size: 1rem;
+    }
+
+    .nav-menu-item .agendar {
+      width: 100%;
+      margin: 6px 0 2px;
+      padding: 12px;
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    .nav-menu-link:hover {
+      background: none;
+      color: #83c5f7;
+    }
+
+    .nav-link:active,
+    .nav-link[aria-current="page"],
+    .nav-link.is-active {
+      background: rgba(0, 169, 227, 0.12);
+      color: var(--primary-color);
+    }
+
+    .nav-sheq .nav-menu-link:hover {
+      color: var(--primary-sheq-color, #9987ae);
+    }
+
+    .nav-sheq .nav-link:active,
+    .nav-sheq .nav-link[aria-current="page"],
+    .nav-sheq .nav-link.is-active {
+      background: rgba(144, 188, 118, 0.18);
+      color: var(--primary-sheq-color, #9987ae);
+    }
+
+    .b-submenu:focus:not(:focus-visible) {
+      outline: none;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .nav {
+      padding: 0 14px;
+    }
+    .logo img {
+      width: 125px;
+    }
+    .nav-sheq .logo-sheq img {
+      width: 105px;
+    }
+    .b-submenu {
+      font-size: 26px;
+      padding: 0 6px;
+    }
+  }
+
+  @media (max-width: 200px) {
+    .logo img {
+      width: 90px;
+    }
+  }
+</style>
+
+<script>
+  import { initMenu } from "../scripts/menu";
+
+  initMenu();
+</script>

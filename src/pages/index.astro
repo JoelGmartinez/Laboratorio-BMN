@@ -1,11 +1,566 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Img from "../components/Img.astro";
+import DecorIcons from "../components/decorIcons.astro";
+import Layout from "../layouts/Layout.astro";
+import Carrusel from "../components/carrusel.astro";
+import Banner from "../components/banner.astro";
+import Modal from "../components/modal.astro";
+import Resultados from "../components/resultados.astro";
+import SeccionSimple from "../components/seccionSimple.astro";
+import Preguntas from "../components/preguntasFrecuentes.astro";
+import HoverOverlay from "../components/HoverOverlay.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import Resenas from "../components/reseñas.astro";
+import { FEATURED_HOME_SERVICES } from "../scripts/servicios";
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title="Laboratorio Clínico Betty Mercado Niebles | Santa Marta"
+  description="Laboratorio clínico en Santa Marta con más de 35 años de experiencia. Exámenes de sangre, chequeos, pruebas especiales y resultados en línea. Agenda tu cita."
+  imageAlt="Equipo del Laboratorio Clínico Betty Mercado Niebles en Santa Marta">
+  <main>
+    <Banner />
+    <Resultados />
+
+    <section class="calidad" aria-labelledby="calidad-title">
+      <DecorIcons
+        items={[
+          { size: 180, bottom: "12px", right: "-20px", opacity: 0.08, rotate: 20 },
+          { size: 100, top: "10%", left: "4%", opacity: 0.14, rotate: -15 },
+        ]}
+      />
+      <div class="calidad__container">
+        <div class="calidad__media">
+          <figure class="calidad__figure">
+            <Img
+              title="Equipo Profesional del laboratorio clínico Betty Mercado Niebles"
+              loading="lazy"
+              src="/assets/webp/Equipo BMN Laboratorio Clínico en Santa Marta.webp"
+              alt="Equipo BMN laboratorio clínico en santa marta"
+            />
+          </figure>
+        </div>
+
+        <div class="calidad__content">
+          <header class="calidad__header">
+            <span class="calidad__eyebrow">Por qué elegirnos</span>
+            <h2 id="calidad-title">Calidad y Confianza</h2>
+          </header>
+
+          <ul class="calidad__list">
+            
+              <li class="calidad__card">
+                <span class="calidad__icon" aria-hidden="true">
+                  <i class="fa-regular fa-circle-check"></i>
+                </span>
+                <div class="calidad__text">
+                  <h3>Personal Altamente Calificado</h3>
+                  <p>Todos nuestros profesionales poseen los conocimientos requeridos según la normatividad vigente y cuentan con la certificación y aval del ministerio de salud.</p>
+                </div>
+              </li>
+              <li class="calidad__card">
+                <span class="calidad__icon" aria-hidden="true">
+                  <i class="fa-regular fa-circle-check"></i>
+                </span>
+                <div class="calidad__text">
+                  <h3>Tecnología Moderna</h3>
+                  <p>Nuestros Equipos de análisis clínico otorgan precisión y confiabilidad gracias al cumplimiento de los más altos estándares de calidad.</p>
+                </div>
+              </li>
+              <li class="calidad__card">
+                <span class="calidad__icon" aria-hidden="true">
+                  <i class="fa-regular fa-circle-check"></i>
+                </span>
+                <div class="calidad__text">
+                  <h3>Compromiso y Honestidad</h3>
+                  <p>En el centro de nuestra atención se encuentra su salud. Estamos comprometidos a brindarle un servicio de laboratorio de excelencia, con honestidad y transparencia.</p>
+                </div>
+              </li>
+            
+          </ul>
+
+          <div class="calidad__actions">
+            <a
+              href="https://api.whatsapp.com/send/?phone=573008897527&text=Bienvenido+al+Chat+de+BMN%2C+como+podemos+ayudarte%3F&type=phone_number&app_absent=0"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="calidad__btn calidad__btn--whatsapp"
+            >
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              Agendar Cita
+            </a>
+            <a href="/servicios" class="calidad__btn calidad__btn--secondary">
+              Ver servicios
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec2">
+      <DecorIcons 
+       items={[
+        { size: 150, top: '0px', right: '50px', opacity: 0.08, rotate: 20 },
+        { size: 100, bottom: '15%', left: '6%', opacity: 0.2, rotate: -15 },
+      ]}
+       />
+      <div class="content-sec2">
+        <h2 class="titulo">Servicios</h2>
+        <div class="galeria">
+          {FEATURED_HOME_SERVICES.map((service) => (
+            <ServiceCard service={service} />
+          ))}
+          <div class="imgh">
+            <Img
+              title="Medicina Estética Doctora Laura Quintero"
+              src="/assets/webp/Medicina Estetica.webp"
+              alt="Servicio de Medicina Estética Doctora Laura Quintero"
+            />
+            <a
+              href="https://www.instagram.com/dra.lauraquinterom/"
+              target="_blank"
+              rel="noopener noreferrer">
+              <HoverOverlay label="Medicina Estética" />
+            </a>
+          </div>
+        </div>
+        <a href="/servicios">Ver todos los servicios</a>
+      </div>
+    </section>
+
+    <Modal services={FEATURED_HOME_SERVICES} />
+
+    <Resultados
+      title="¡Pregunta por el examen que necesitas!"
+      text=""
+      href="https://wa.me/573008897527"
+      label="Whatsapp"
+      linkTitle="Pregunta por el examen que necesitas"
+    />
+
+    <Resenas />
+    
+    <SeccionSimple
+      imagePosition="right"
+      title="Dra.Laura Quintero | Medicina Estética"
+      text="Beauderm - Belleza Saludable"
+      href="https://www.instagram.com/dra.lauraquinterom/"
+      ctaLabel="Más información"
+      imageSrc="/assets/webp/beauderm estética.webp"
+      imageAlt="Dra.Laura Quintero | Medicina Estética"
+      imageTitle="Beauderm" 
+      background = "#f3f9fd"
+      titleColor = "#ffabab"
+      textColor = "#000"
+      accentColor = "#ffabab"
+      buttonBackground = "var(--secondary-color)"
+      buttonColor = "#ffabab"
+      buttonHoverBackground = "#ffabab"
+      buttonHoverColor = "var(--secondary-color)"
+      imageShadowColor = "#ffabab"
+    />
+
+    <SeccionSimple
+      imagePosition="left"
+      title="Sheq - Salud Ocupacional Integral"
+      text=""
+      href="/sheq"
+      ctaLabel="Más información"
+      imageSrc="/assets/sheq/equipo-shep-salud-ocupacional-integral.webp"
+      imageAlt="Sheq - Salud Ocupacional Integral"
+      imageTitle="Sheq - Salud Ocupacional Integral"
+      background="var(--secondary-color)"
+      titleColor="var(--primary-sheq-color)"
+      textColor="#163022"
+      accentColor="#efcb3c7a"
+      buttonBackground="var(--primary-sheq-color)"
+      buttonColor="var(--tercer-sheq-color)"
+      buttonHoverBackground="var(--tercer-sheq-color)"
+      buttonHoverColor="var(--primary-sheq-color)"
+      imageShadowColor = "#90bc76"
+    />
+    <Preguntas />
+    <Carrusel />
+  </main>
 </Layout>
+
+<style>
+  /* =========================================================
+       HOME: CALIDAD Y CONFIANZA
+       ========================================================= */
+.calidad {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 76px 24px 88px;
+    background-color: var(--primary-color-transp, #f3f9fd);
+  }
+
+  .calidad__container {
+    position: relative;
+    z-index: 1;
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(280px, 450px) minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+  }
+
+  .calidad__media {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .calidad__media::before {
+    content: "";
+    position: absolute;
+    width: 88%;
+    height: 90%;
+    border-radius: 28px;
+    background-color: #dff2fb;
+    transform: rotate(-4deg);
+  }
+
+  .calidad__figure {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 450px;
+    margin: 0;
+    overflow: hidden;
+    background-color: #00d757;
+    border-radius: 24px;
+    
+  }
+
+  .calidad__figure :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: 0.3s all ease;
+    overflow: hidden;
+  }
+
+  .calidad__figure img:hover{
+    scale: 1.03;
+    
+  }
+
+  .calidad__header {
+    margin-bottom: 24px;
+  }
+
+  .calidad__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-family: var(--primary-font);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary-color);
+  }
+
+  .calidad__eyebrow::before {
+    content: "";
+    width: 2px;
+    height: 18px;
+    background-color: var(--primary-color);
+  }
+
+  .calidad__header h2 {
+    margin: 0;
+    font-family: var(--primary-font);
+    font-size: clamp(1.9rem, 3.2vw, 2.45rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--primary-color);
+  }
+
+  .calidad__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .calidad__card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 169, 227, 0.18);
+    box-shadow: 0 6px 20px rgba(0, 82, 120, 0.06);
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .calidad__card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(0, 169, 227, 0.42);
+    box-shadow: 0 12px 26px rgba(0, 82, 120, 0.11);
+  }
+
+  .calidad__icon {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 169, 227, 0.12);
+    color: var(--primary-color);
+    font-size: 1.25rem;
+  }
+
+  .calidad__text h3 {
+    margin: 0 0 6px;
+    font-family: var(--primary-font);
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #16324a;
+  }
+
+  .calidad__text p {
+    margin: 0;
+    font-family: var(--secundary-font);
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--text-color);
+  }
+
+  .calidad__actions {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .calidad__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-family: var(--primary-font);
+    font-size: 0.98rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.2s ease;
+  }
+
+  .calidad__btn i {
+    font-size: 1.25rem;
+  }
+
+  .calidad__btn--whatsapp {
+    background-color: #00d757;
+    color: #ffffff;
+    border: 2px solid transparent;
+  }
+
+  .calidad__btn--whatsapp:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  .calidad__btn--secondary {
+    background-color: #ffffff;
+    color: #0077a3;
+    border: 2px solid rgba(0, 169, 227, 0.35);
+  }
+
+  .calidad__btn--secondary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  .calidad__btn:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 960px) {
+    .calidad__container {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      max-width: 680px;
+    }
+
+    .calidad__media {
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .calidad__header {
+      text-align: center;
+    }
+
+    .calidad__actions {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .calidad {
+      padding: 56px 16px 68px;
+    }
+
+    .calidad__card {
+      padding: 16px;
+      gap: 12px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .calidad__btn {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .calidad__card,
+    .calidad__btn {
+      transition: none;
+      transform: none;
+    }
+  }
+
+
+/* Seccion de servicios */
+  .sec2 {
+    position: relative;   /* obligatorio para que los iconos se ubiquen respecto a la sección */
+    overflow: hidden;     /* opcional: la capa ya recorta, pero asegura el efecto */
+    
+  }
+
+  .content-sec2 > a {
+    margin-top: 20px;
+    padding: 10px 40px;
+    border-radius: 20px;
+    border: 2px solid var(--primary-color);
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .content-sec2 > a:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+  }
+
+  .content-sec2 > a:hover {
+    border: 2px solid var(--secondary-color);
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+  }
+
+  /* =========================================================
+       RESPONSIVE
+       ========================================================= */
+  @media (min-width: 1600px) {
+    .conten1 {
+      width: 1200px;
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .conten1 {
+      flex-direction: column;
+    }
+    .conten-textos {
+      align-items: center;
+      width: 80%;
+    }
+    .imagesec1 {
+      width: 100%;
+    }
+    .conten-textos ul {
+      margin-left: 15px;
+    }
+    .conten-textos .agendar {
+      margin-left: 0px;
+    }
+    .titulo1 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    .conten-textos h3 span {
+      margin-right: 15px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .conten-textos {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .conten-textos ul {
+      margin-left: 0px;
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .conten1 .imagesec1 img {
+      width: 90%;
+    }
+    .conten-textos h3 {
+      font-size: 18px;
+    }
+    .titulo1 {
+      text-align: center;
+      font-size: 30px;
+    }
+  }
+
+  @media (max-width: 300px) {
+    .conten-textos li {
+      margin-top: 20px;
+    }
+    .conten-textos li h3 {
+      font-size: 1.2rem;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .titulo1 {
+      text-align: center;
+      font-size: 25px;
+    }
+    .conten-textos h3 span {
+      display: none;
+    }
+    .conten-textos p {
+      margin: 5px 20px;
+      text-align: justify;
+    }
+  }
+
+
+</style>

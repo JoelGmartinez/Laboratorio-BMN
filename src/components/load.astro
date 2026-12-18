@@ -1,0 +1,214 @@
+---
+import Img from "./Img.astro";
+
+interface Props {
+  variant?: "bmn" | "sheq";
+}
+
+const { variant = "bmn" } = Astro.props;
+const isSheq = variant === "sheq";
+
+const logoSrc = isSheq
+  ? "/assets/sheq/logo2-sheq.png"
+  : "/assets/webp/logo2-bmn-laboratirío-clinico.webp";
+const logoAlt = isSheq
+  ? "SHEQ - Salud Ocupacional Integral"
+  : "BMN - Laboratorio Clínico Betty Mercado Niebles";
+---
+
+<!-- Bloquea el scroll mientras el loader está visible (solo si hay JS). -->
+<script is:inline>
+  document.documentElement.classList.add("loader-loading");
+</script>
+
+<div
+  id="site-loader"
+  class:list={["site-loader", isSheq && "site-loader--sheq"]}
+  role="status"
+  aria-live="polite"
+  aria-label="Cargando el sitio web"
+>
+  <div class="site-loader__inner">
+    <div class="site-loader__logo">
+      <Img
+        title={logoAlt}
+        src={logoSrc}
+        alt={logoAlt}
+        loading="eager"
+        decoding="async"
+      />
+    </div>
+
+    <div class="dna" aria-hidden="true">
+      {Array.from({ length: 8 }, (_, i) => <i style={`--i:${i}`} />)}
+    </div>
+
+    <p class="site-loader__text">
+      Cargando<span class="site-loader__dots" aria-hidden="true">...</span>
+    </p>
+  </div>
+</div>
+
+<noscript>
+  <style is:inline>
+    #site-loader {
+      display: none !important;
+    }
+  </style>
+</noscript>
+
+<style>
+  :global(html.loader-loading) {
+    overflow: hidden;
+  }
+
+  .site-loader {
+    --loader-accent: var(--primary-color, #00a9e3);
+    --loader-accent-soft: var(--primary-color-transp, #00aae386);
+
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background:
+      radial-gradient(circle at 50% 42%, #e8f8ff 0%, #00a9e3 62%),
+      var(--secondary-color, #ffffff);
+    transition:
+      opacity 0.45s ease,
+      visibility 0.45s ease;
+  }
+
+  .site-loader--sheq {
+    --loader-accent: var(--primary-sheq-color, #9987ae);
+    --loader-accent-soft: #9987ae86;
+    background:
+      radial-gradient(circle at 50% 42%, #f2eef7 0%, #ffffff 62%),
+      var(--secondary-color, #ffffff);
+  }
+
+  .site-loader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .site-loader__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+  }
+
+  .site-loader__logo :global(img) {
+    display: block;
+    width: 168px;
+    height: auto;
+  }
+
+  .site-loader--sheq .site-loader__logo :global(img) {
+    width: 118px;
+  }
+
+  .site-loader__text {
+    font-family: var(--tertiary-font, monospace);
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--loader-accent);
+    opacity: 0.85;
+  }
+
+  .site-loader__dots {
+    display: inline-block;
+    animation: loader-dots 1.4s ease-in-out infinite;
+  }
+
+  .dna {
+    display: flex;
+    gap: 10px;
+    height: 80px;
+  }
+
+  .dna i {
+    position: relative;
+    width: 12px;
+  }
+
+  .dna i::before,
+  .dna i::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    animation: dna 1.8s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.18s);
+  }
+
+  .dna i::before {
+    background: var(--loader-accent);
+  }
+
+  .dna i::after {
+    background: var(--loader-accent-soft);
+    animation-delay: calc(var(--i) * -0.18s - 0.9s);
+  }
+
+  @keyframes dna {
+    0%,
+    100% {
+      top: 0;
+      scale: 0.65;
+      opacity: 0.55;
+    }
+    25% {
+      scale: 1.1;
+      opacity: 1;
+    }
+    50% {
+      top: 68px;
+      scale: 0.65;
+      opacity: 0.55;
+    }
+    75% {
+      scale: 0.4;
+      opacity: 0.35;
+    }
+  }
+
+  @keyframes loader-dots {
+    0%,
+    100% {
+      opacity: 0.2;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-loader {
+      transition: none;
+    }
+    .site-loader__dots {
+      animation: none;
+    }
+    .dna i::before {
+      animation: none;
+      top: 18px;
+    }
+    .dna i::after {
+      animation: none;
+      top: 50px;
+    }
+  }
+</style>
+
+<script>
+  import { initLoader } from "../scripts/loader";
+
+  initLoader();
+</script>

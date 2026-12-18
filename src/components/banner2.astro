@@ -1,0 +1,197 @@
+---
+import Img from './Img.astro';
+import DecorIcons from './decorIcons.astro';
+
+interface BannerImage {
+  src: string;
+  alt?: string;
+  title?: string;
+  loading?: 'lazy' | 'eager';
+}
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  images?: BannerImage[];
+  iconClass?: string;
+  showIcons?: boolean;
+}
+
+const {
+  title = 'Sede',
+  subtitle = 'Centro Histórico de Santa Marta',
+  images = [
+    {
+      src: '/assets/webp/laboratorio clinico betty mercado niebles.webp',
+      alt: 'Equipo BMN laboratorio clínico en santa marta',
+      title: 'Equipo Profesional del laboratorio clínico Betty Mercado Niebles',
+    },
+    {
+      src: '/assets/webp/Equipo BMN Laboratorio Clínico en Santa Marta.webp',
+      alt: 'Equipo BMN laboratorio clínico en santa marta',
+      title: 'Equipo Profesional del laboratorio clínico Betty Mercado Niebles',
+    },
+    {
+      src: '/assets/webp/LaboratorioClinicoBMN.webp',
+      alt: 'Equipo BMN laboratorio clínico en santa marta',
+      title: 'Equipo Profesional del laboratorio clínico Betty Mercado Niebles',
+    },
+  ],
+  iconClass = 'ti ti-hexagons',
+  showIcons = true,
+} = Astro.props;
+
+const [img1, img2, img3] = images;
+---
+
+<section class="banner2">
+  {showIcons && <DecorIcons />}
+
+  <div class="content">
+    <h1>{title} {iconClass && <i class={iconClass} aria-hidden="true"></i>}</h1>
+    <h2>{subtitle}</h2>
+  </div>
+
+  <div class="imagesec1">
+    {img1 && (
+      <Img
+        src={img1.src}
+        alt={img1.alt ?? ''}
+        title={img1.title}
+        loading={img1.loading ?? 'lazy'}
+      />
+    )}
+    {img2 && (
+      <Img
+        class="img2"
+        src={img2.src}
+        alt={img2.alt ?? ''}
+        title={img2.title}
+        loading={img2.loading ?? 'lazy'}
+      />
+    )}
+    {img3 && (
+      <Img
+        class="img3"
+        src={img3.src}
+        alt={img3.alt ?? ''}
+        title={img3.title}
+        loading={img3.loading ?? 'lazy'}
+      />
+    )}
+  </div>
+</section>
+
+<style>
+  .ti-hexagons {
+    font-size: 2rem;
+    font-weight: 200;
+    color: var(--primary-color);
+  }
+
+  .banner2 {
+    position: relative;
+    height: 500px;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    --img-w: min(290px, 40vw);
+    --img-h: calc(var(--img-w) * 0.8333);
+    --gap: 5px;
+    --img-offset: 30px;
+    --cluster-top: calc((500px - var(--img-h) * 2 - var(--gap)) / 2);
+  }
+
+  .banner2 .content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    padding-left: 13px;
+  }
+
+  .banner2 .content::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background-color: #00a9e4;
+  }
+
+  .banner2 h1 {
+    font-size: 3rem;
+    font-family: var(--primary-font);
+    color: var(--primary-color);
+    font-weight: 500;
+  }
+
+  .banner2 h2 {
+    font-size: 1.5rem;
+    font-family: var(--primary-font);
+    color: var(--primary-color);
+    font-weight: 500;
+  }
+
+  .banner2 .imagesec1 {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+  }
+
+  .banner2 .imagesec1 img {
+    width: var(--img-w);
+    height: var(--img-h);
+    object-fit: cover;
+    object-position: left center;
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    position: absolute;
+    z-index: 1;
+    top: var(--cluster-top);
+    right: var(--img-offset);
+  }
+
+  .banner2 .imagesec1 .img2 {
+    top: calc(var(--cluster-top) + var(--img-h) * 0.5 + var(--gap) * 0.5);
+    right: calc(var(--img-w) * 0.75 + var(--gap) * 0.866 + var(--img-offset));
+  }
+
+  .banner2 .imagesec1 .img3 {
+    top: calc(var(--cluster-top) + var(--img-h) + var(--gap));
+    right: var(--img-offset);
+  }
+
+  @media (max-width: 780px) {
+    .banner2 {
+      height: auto;
+      min-height: 550px;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+      padding: 40px 20px;
+      --img-w: min(320px, 70vw);
+    }
+
+    .banner2 .imagesec1 {
+      justify-content: center;
+    }
+
+    .banner2 .imagesec1 img {
+      position: static;
+      top: auto;
+      right: auto;
+    }
+
+    .banner2 .imagesec1 .img2,
+    .banner2 .imagesec1 .img3 {
+      display: none;
+    }
+
+    .banner2 .content {
+      text-align: center;
+    }
+  }
+</style>

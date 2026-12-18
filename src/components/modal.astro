@@ -1,0 +1,95 @@
+---
+import ServiceModalBody from "./ServiceModalBody.astro";
+import { SERVICES, type ServiceModalData } from "../scripts/servicios";
+
+interface Props {
+  services?: ServiceModalData[];
+}
+
+const { services = SERVICES } = Astro.props;
+---
+
+<section aria-label="Detalle de servicios">
+  {services.map((service) => (
+    <dialog
+      class="modal"
+      id={service.id}
+      aria-labelledby={`${service.id}-title`}
+    >
+      <ServiceModalBody service={service} />
+    </dialog>
+  ))}
+</section>
+
+<style>
+  .modal {
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 16px;
+    background: transparent;
+    width: min(92vw, 880px);
+    max-width: min(92vw, 880px);
+    max-height: min(88dvh, 720px);
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+    transition:
+      opacity 0.22s ease,
+      transform 0.22s ease,
+      display 0.22s allow-discrete,
+      overlay 0.22s allow-discrete;
+  }
+
+  .modal[open] {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    .modal[open] {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+  }
+
+  .modal::backdrop {
+    background-color: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition:
+      opacity 0.22s ease,
+      display 0.22s allow-discrete,
+      overlay 0.22s allow-discrete;
+  }
+
+  .modal[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .modal[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .modal:focus {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .modal,
+    .modal::backdrop {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import { initModals } from "../scripts/modal";
+
+  initModals();
+</script>

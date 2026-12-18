@@ -1,0 +1,193 @@
+---
+/**
+ * DecorIcons.astro
+ * Capa de iconos hexagonales decorativos (marca de agua).
+ *
+ * Requisito: la sección contenedora debe tener `position: relative;`.
+ * La capa usa `z-index: -1`, así que si la sección tiene un fondo opaco
+ * (background-color) también debe crear un stacking context (`isolation: isolate`)
+ * para que los iconos no queden detrás de ese fondo.
+ * La capa ya recorta los iconos (`overflow: hidden`) y no intercepta el puntero.
+ * Si el contenido de la sección no está posicionado, dale `position: relative; z-index: 1`
+ * para que quede por encima de los iconos.
+ *
+ * Uso por defecto (preset del banner):
+ *   <DecorIcons />
+ *
+ * Uso personalizado:
+ *   <DecorIcons
+ *     color="var(--primary-sheq-color)"
+ *     items={[{ size: 120, right: '5%', bottom: '-20px', opacity: 0.1, rotate: 20 }]}
+ *   />
+ * 
+ */
+
+  // import DecorIcons from '../components/decorIcons.astro';
+
+
+  // <section class="mi-seccion">
+  //   <DecorIcons />
+
+  //   <div class="content">
+  //     <h2>Mis servicios</h2>
+  //     ...
+  //   </div>
+  // </section>
+
+  // <style>
+  //   .mi-seccion {
+  //     position: relative;   /* obligatorio para que los iconos se ubiquen respecto a la sección */
+  //     overflow: hidden;     /* opcional: la capa ya recorta, pero asegura el efecto */
+  //     min-height: 500px;
+  //     padding: 40px;
+  //   }
+
+  //   .content {
+  //     position: relative;
+  //     z-index: 1;           /* para que el texto quede por delante de los iconos */
+  //   }
+  // </style>
+  //  <DecorIcons
+  //   items={[
+  //     { size: 220, top: '-50px', right: '-40px', opacity: 0.08, rotate: 20 },
+  //     { size: 90, bottom: '15%', left: '6%', opacity: 0.12, rotate: -15 },
+  //   ]}
+  // />
+
+
+ 
+
+interface DecorIconItem {
+  size?: number | string;
+  top?: number | string;
+  right?: number | string;
+  bottom?: number | string;
+  left?: number | string;
+  opacity?: number;
+  rotate?: number;
+  color?: string;
+  zIndex?: number;
+}
+
+interface Props {
+  items?: DecorIconItem[];
+  color?: string;
+}
+
+// Mismos valores que tenían .banner-icon--1/2/3 en banner2.astro
+const defaultBannerPreset: DecorIconItem[] = [
+  { size: 320, left: '-80px', bottom: '-60px', opacity: 0.08, rotate: -12 },
+  { size: 180, right: '30%', top: '-40px', opacity: 0.07, rotate: 25 },
+  { size: 90, left: '18%', top: '22%', opacity: 0.12, rotate: 35 },
+];
+
+const { items = defaultBannerPreset, color = 'var(--primary-color)' } = Astro.props;
+
+const toCssSize = (value: number | string | undefined, fallback: number): string => {
+  if (value === undefined) return `${fallback}px`;
+  return typeof value === 'number' ? `${value}px` : value;
+};
+
+// Geometría: hexágono regular flat-top centrado en (60, 52), radio 46.
+// (proporción 108×96 ≈ 109×96 del PNG original)
+const CX = 60;
+const CY = 52;
+const R = 46;
+const NODE_R = 4.5;
+
+const round = (n: number) => +n.toFixed(2);
+
+const vertices = Array.from({ length: 6 }, (_, i) => {
+  const angle = (Math.PI / 180) * (60 * i);
+  return { x: round(CX + R * Math.cos(angle)), y: round(CY + R * Math.sin(angle)) };
+});
+
+const center = { x: CX, y: CY };
+
+// Recorta cada segmento a la circunferencia de los nodos para que las líneas
+// no atraviesen los círculos (mismo aspecto que el PNG, con fondo transparente).
+const trimSegment = (
+  from: { x: number; y: number },
+  to: { x: number; y: number },
+  startOffset: number,
+  endOffset: number
+) => {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const len = Math.hypot(dx, dy);
+  const ux = dx / len;
+  const uy = dy / len;
+
+  return {
+    x1: round(from.x + ux * startOffset),
+    y1: round(from.y + uy * startOffset),
+    x2: round(to.x - ux * endOffset),
+    y2: round(to.y - uy * endOffset),
+  };
+};
+
+const spokes = vertices.map((v) => trimSegment(center, v, NODE_R, NODE_R));
+const edges = vertices.map((v, i) => trimSegment(v, vertices[(i + 1) % 6], NODE_R, NODE_R));
+---
+
+<div class="decor-icons-layer" aria-hidden="true" style={`--decor-icon-color: ${color}`}>
+  {items.map((item) => {
+    const style = [
+      `width: ${toCssSize(item.size, 120)}`,
+      item.top !== undefined ? `top: ${toCssSize(item.top, 0)}` : '',
+      item.right !== undefined ? `right: ${toCssSize(item.right, 0)}` : '',
+      item.bottom !== undefined ? `bottom: ${toCssSize(item.bottom, 0)}` : '',
+      item.left !== undefined ? `left: ${toCssSize(item.left, 0)}` : '',
+      `opacity: ${item.opacity ?? 0.1}`,
+      `transform: rotate(${item.rotate ?? 0}deg)`,
+      item.color ? `color: ${item.color}` : '',
+      `z-index: ${item.zIndex ?? 0}`,
+    ]
+      .filter(Boolean)
+      .join('; ');
+
+    return (
+      <svg
+        class="decor-icon-svg"
+        style={style}
+        viewBox="0 0 120 104"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        {spokes.map((s) => (
+          <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} />
+        ))}
+        {edges.map((e) => (
+          <line x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} />
+        ))}
+        {[...vertices, center].map((v) => (
+          <circle cx={v.x} cy={v.y} r={NODE_R} />
+        ))}
+      </svg>
+    );
+  })}
+</div>
+
+<style>
+  .decor-icons-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    color: var(--decor-icon-color, var(--primary-color));
+    pointer-events: none;
+    user-select: none;
+    z-index: -1;
+  }
+
+  .decor-icon-svg {
+    position: absolute;
+    display: block;
+    height: auto;
+    transform-origin: center;
+    pointer-events: none;
+    user-select: none;
+  }
+</style>

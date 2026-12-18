@@ -1,0 +1,266 @@
+---
+import Img from "./Img.astro";
+
+interface Props {
+  title?: string;
+  text?: string;
+  href?: string;
+  ctaLabel?: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  imageTitle?: string;
+  imagePosition?: "left" | "right";
+  /** Fondo de la sección */
+  background?: string;
+  /** Color del título */
+  titleColor?: string;
+  /** Color del párrafo */
+  textColor?: string;
+  /** Color de la línea vertical y el aro decorativo */
+  accentColor?: string;
+  /** Fondo del botón */
+  buttonBackground?: string;
+  /** Texto del botón */
+  buttonColor?: string;
+  /** Fondo del botón al pasar el cursor */
+  buttonHoverBackground?: string;
+  /** Texto del botón al pasar el cursor */
+  buttonHoverColor?: string;
+  /** Color de la sombra de la imagen */
+  imageShadowColor?: string;
+}
+
+const {
+  title = "Agenda tu cita ya",
+  text = "",
+  href = "https://www.instagram.com/dra.lauraquinterom/",
+  ctaLabel = "Agendar ya",
+  imageSrc = "/assets/webp/beauderm estética.webp",
+  imageAlt = "Dra. Laura Quintero Mercado",
+  imageTitle,
+  imagePosition = "right",
+  background = "var(--primary-color)",
+  titleColor = "#ffffff",
+  textColor = "#163022",
+  accentColor = "#ffffff",
+  buttonBackground = "var(--secondary-color)",
+  buttonColor = "var(--primary-color)",
+  buttonHoverBackground = "#ffabab",
+  buttonHoverColor = "#5c1a2e",
+  imageShadowColor = "#ffabab",
+} = Astro.props;
+
+const themeStyle = [
+  `--cta-bg: ${background}`,
+  `--cta-title-color: ${titleColor}`,
+  `--cta-text-color: ${textColor}`,
+  `--cta-accent-color: ${accentColor}`,
+  `--cta-btn-bg: ${buttonBackground}`,
+  `--cta-btn-color: ${buttonColor}`,
+  `--cta-btn-hover-bg: ${buttonHoverBackground}`,
+  `--cta-btn-hover-color: ${buttonHoverColor}`,
+  `--cta-image-shadow: ${imageShadowColor}`,
+].join("; ");
+---
+
+<section
+  class:list={[
+    "cta-agenda",
+    imagePosition === "left" && "cta-agenda--image-left",
+  ]}
+  style={themeStyle}>
+  <div class="cta-container">
+    <!-- Columna izquierda: Texto y botón -->
+    <div class="cta-texto">
+      <h2>{title}</h2>
+      <div class="cta-detalle">
+        {text && <p>{text}</p>}
+        <a href={href} class="btn-agendar">
+          {ctaLabel} <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Columna derecha: Imagen destacada -->
+    <div class="cta-imagen-wrapper">
+      <Img
+        src={imageSrc}
+        alt={imageAlt}
+        title={imageTitle}
+        loading="lazy"
+        class="cta-imagen"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-agenda {
+    position: relative;
+    background-color: var(--cta-bg, var(--primary-color));
+    padding: 3rem 1.5rem;
+    overflow: hidden;
+    font-family:
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    font-weight: 600;
+  }
+
+  /* Curvas decorativas sutiles en la esquina inferior derecha */
+  .cta-agenda::after {
+    content: "";
+    position: absolute;
+    bottom: -140px;
+    right: -80px;
+    width: 480px;
+    height: 260px;
+    border-radius: 50%;
+    border: 35px solid var(--cta-accent-color, #ffffff);
+    opacity: 0.315;
+    pointer-events: none;
+  }
+
+  .cta-agenda--image-left {
+    --cta-direction: row-reverse;
+  }
+
+  /* El aro decorativo acompaña al lado donde está la imagen */
+  .cta-agenda--image-left::after {
+    right: auto;
+    left: -80px;
+  }
+
+  .cta-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: var(--cta-direction, row);
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 3rem;
+  }
+
+  /* --- Columna de texto --- */
+  .cta-texto {
+    flex: 1;
+    max-width: 470px;
+  }
+
+  .cta-texto h2 {
+    color: var(--cta-title-color, #ffffff);
+    font-size: clamp(2.1rem, 4vw, 3.1rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0 0 1.1rem 0;
+    letter-spacing: -0.02em;
+  }
+
+  /* Bloque con la línea vertical izquierda */
+  .cta-detalle {
+    position: relative;
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .cta-detalle::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 4px;
+    width: 1.5px;
+    background-color: var(--cta-accent-color, #ffffff);
+    z-index: -1;
+  }
+
+  .cta-detalle p {
+    color: var(--cta-text-color, #163022);
+    font-size: 1rem;
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  .btn-agendar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 12px 28px;
+    background-color: var(--cta-btn-bg, var(--secondary-color));
+    color: var(--cta-btn-color, var(--primary-color));
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .btn-agendar span {
+    transition: transform 0.2s ease;
+  }
+
+  .btn-agendar:hover {
+    background-color: var(--cta-btn-hover-bg, #ffabab);
+    color: var(--cta-btn-hover-color, #5c1a2e);
+  }
+
+  .btn-agendar:hover span {
+    transform: translateX(4px);
+  }
+
+  /* --- Columna de imagen --- */
+  .cta-imagen-wrapper {
+    flex: 1;
+    max-width: 400px;
+    width: 100%;
+    padding-top: 14px;
+    padding-right: 14px;
+  }
+
+  .cta-imagen {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 90%;
+    aspect-ratio: 1 / 1.02;
+    object-fit: cover;
+    object-position: 0px -20px;
+    border-radius: 28px;
+    box-shadow: 10px 10px 10px 0px var(--cta-image-shadow, #ffabab);
+    transition: scale 0.4s ease;
+  }
+
+  .cta-imagen:hover {
+    scale: 1.05;
+  }
+
+  /* --- Responsivo (Tablets y Móviles) --- */
+  @media (max-width: 860px) {
+    .cta-agenda {
+      padding: 3rem 1.25rem;
+    }
+
+    .cta-container {
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .cta-texto {
+      max-width: 100%;
+    }
+
+    .cta-imagen-wrapper {
+      max-width: 400px;
+      margin: 0 auto;
+    }
+  }
+</style>
